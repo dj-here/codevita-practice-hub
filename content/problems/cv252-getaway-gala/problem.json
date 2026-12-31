@@ -1,0 +1,64 @@
+{
+  "id": "cv252",
+  "slug": "cv252-getaway-gala",
+  "title": "Getaway Gala",
+  "difficulty": "MEDIUM",
+  "topics": [
+    "CodeVita Round 2",
+    "CodeVita Season 11 Round 2",
+    "Strings & Parsing",
+    "Simulation & Bit Manipulation"
+  ],
+  "timeLimitMs": 1000,
+  "memoryLimitKb": 262144,
+  "statement": "Employees stand in a row for a lucky draw conducted in two elimination phases:\n1. **Mirror Word Elimination (case-insensitive):** Form a string `S` from the first letter of every remaining name left-to-right. Repeatedly find the leftmost name whose inclusion completes a palindromic substring of length `>= 2` in `S`, and eliminate that employee until `S` contains no palindromic substrings of length `>= 2`.\n2. **Interval Elimination:** Starting from the front of the remaining list, cyclically eliminate every `N`-th person until one winner remains.\n\nPrint the winning employee's name in its original casing.",
+  "inputFormat": "Line 1: space-separated employee names.\nLine 2: integer `N`.",
+  "outputFormat": "Winning employee name in original casing.",
+  "constraints": "1 <= employees <= 1000\n1 <= N <= 1000\n1 <= length of name <= 10",
+  "sampleCases": [
+    {
+      "input": "Janu gita sana gopi jaslin Tony Ritu Naina sonu Neha\n2",
+      "expectedOutput": "Janu",
+      "explanation": "gopi and Neha form mirror-word palindromes and are removed; interval N=2 elimination leaves Janu."
+    },
+    {
+      "input": "Vishal ram Vina veda Lekha Rahul Keerthi\n1",
+      "expectedOutput": "Keerthi",
+      "explanation": "Vina, veda, and Rahul are eliminated via palindromes; removing every 1st person from {Vishal, ram, Lekha, Keerthi} leaves Keerthi."
+    }
+  ],
+  "hiddenCases": [
+    {
+      "input": "Alice Bob Charlie\n2",
+      "expectedOutput": "Charlie"
+    },
+    {
+      "input": "Alice Anna Bob\n1",
+      "expectedOutput": "Bob"
+    },
+    {
+      "input": "Aarav Bhanu Chitra Dev Esha\n3",
+      "expectedOutput": "Dev"
+    },
+    {
+      "input": "Hari Giri Siri Gopi Hima\n2",
+      "expectedOutput": "Hari"
+    },
+    {
+      "input": "Ravi Rahul Rohit Rakesh\n2",
+      "expectedOutput": "Ravi"
+    },
+    {
+      "input": "Samira\n5",
+      "expectedOutput": "Samira"
+    },
+    {
+      "input": "Anil Bimal Charan Anil Bimal\n4",
+      "expectedOutput": "Anil"
+    },
+    {
+      "input": "Zoya Yash Xena Waseem\n10",
+      "expectedOutput": "Waseem"
+    }
+  ]
+}

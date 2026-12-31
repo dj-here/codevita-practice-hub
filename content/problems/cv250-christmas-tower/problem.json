@@ -1,0 +1,64 @@
+{
+  "id": "cv250",
+  "slug": "cv250-christmas-tower",
+  "title": "Christmas Tower",
+  "difficulty": "MEDIUM",
+  "topics": [
+    "CodeVita Round 2",
+    "CodeVita Season 11 Round 2",
+    "Dynamic Programming",
+    "Greedy Algorithms"
+  ],
+  "timeLimitMs": 1000,
+  "memoryLimitKb": 262144,
+  "statement": "Daiwik has an infinite supply of 5 types of blocks with given integer heights and wants to build a tower of exact height `L` using the **maximum possible number of blocks**.\n\nIf constructing exact height `L` is impossible, print `Impossible`. Otherwise, print the distinct block heights used in descending order of their frequency in an optimal tower (breaking ties in ascending order of block height).",
+  "inputFormat": "Line 1: integer `L`, target tower height.\nLine 2: 5 space-separated integers denoting the block heights.",
+  "outputFormat": "Space-separated block heights ordered by descending frequency (ascending height on ties), or `Impossible`.",
+  "constraints": "1 <= L <= 10^4\n1 <= block height <= 10^3",
+  "sampleCases": [
+    {
+      "input": "13\n2 7 3 4 9",
+      "expectedOutput": "2 3",
+      "explanation": "2*5 + 3*1 = 13 uses 6 blocks (maximum); height 2 (freq 5) precedes height 3 (freq 1)."
+    },
+    {
+      "input": "19\n2 4 6 8 10",
+      "expectedOutput": "Impossible",
+      "explanation": "Even block heights cannot sum to odd height 19."
+    }
+  ],
+  "hiddenCases": [
+    {
+      "input": "10\n2 3 5 7 11",
+      "expectedOutput": "2"
+    },
+    {
+      "input": "1\n2 3 4 5 6",
+      "expectedOutput": "Impossible"
+    },
+    {
+      "input": "15\n3 5 6 7 8",
+      "expectedOutput": "3"
+    },
+    {
+      "input": "20\n4 6 8 10 12",
+      "expectedOutput": "4"
+    },
+    {
+      "input": "7\n1 2 3 4 5",
+      "expectedOutput": "1"
+    },
+    {
+      "input": "100\n7 11 13 17 19",
+      "expectedOutput": "7 11 19"
+    },
+    {
+      "input": "25\n4 8 12 16 20",
+      "expectedOutput": "Impossible"
+    },
+    {
+      "input": "50\n3 7 11 15 19",
+      "expectedOutput": "3 11"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "cv249",
+  "slug": "cv249-chess-key",
+  "title": "Chess Key",
+  "difficulty": "HARD",
+  "topics": [
+    "CodeVita Round 2",
+    "CodeVita Season 12 Round 2",
+    "Recursion & Backtracking",
+    "Simulation & Bit Manipulation"
+  ],
+  "timeLimitMs": 1000,
+  "memoryLimitKb": 262144,
+  "statement": "On a standard `8 x 8` chessboard (`A`-`H` columns, `1`-`8` rows), you are given up to 3 pieces of the same color: at most one each of Queen (`Q`), Rook (`R`), and Bishop (`B`).\n\nAt each ply (half-move), **one** piece currently on the board moves according to standard chess sliding rules without passing through or landing on any square occupied by another piece.\n\nCompute the total number of distinct chessboard configurations achievable **after exactly `d` plies**.",
+  "inputFormat": "Line 1: space-separated piece positions in `<Type><Col><Row>` format (e.g., `QA3 RB3`).\nLine 2: integer `d`, ply depth.",
+  "outputFormat": "Single integer representing the number of unique board positions achievable after `d` plies.",
+  "constraints": "0 < d < 5\nUp to 3 pieces (Q, R, B).",
+  "sampleCases": [
+    {
+      "input": "QA3 RB3\n1",
+      "expectedOutput": "27",
+      "explanation": "Queen has 14 unblocked squares and Rook has 13, yielding 27 unique boards."
+    },
+    {
+      "input": "QA3\n2",
+      "expectedOutput": "64",
+      "explanation": "In 2 plies, a lone Queen can reach all 64 squares (including returning to A3)."
+    },
+    {
+      "input": "QA3 RB3\n2",
+      "expectedOutput": "388",
+      "explanation": "Expanding all 27 depth-1 boards by one further move produces 388 unique configurations."
+    }
+  ],
+  "hiddenCases": [
+    {
+      "input": "QA1\n1",
+      "expectedOutput": "21"
+    },
+    {
+      "input": "RA1\n1",
+      "expectedOutput": "14"
+    },
+    {
+      "input": "BA1\n1",
+      "expectedOutput": "7"
+    },
+    {
+      "input": "RA1\n2",
+      "expectedOutput": "64"
+    },
+    {
+      "input": "BA1\n2",
+      "expectedOutput": "32"
+    },
+    {
+      "input": "QA3 RB3 BC3\n1",
+      "expectedOutput": "32"
+    },
+    {
+      "input": "QH8 RA1 BD4\n2",
+      "expectedOutput": "770"
+    },
+    {
+      "input": "QA1 RH8\n2",
+      "expectedOutput": "417"
+    }
+  ]
+}

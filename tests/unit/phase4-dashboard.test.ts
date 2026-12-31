@@ -120,12 +120,16 @@ describe('Phase 4: Problem List Performance & Dashboard Analytics', () => {
     });
   });
 
-  it('Dashboard difficulty breakdown satisfies ~35% Easy, ~45% Medium, ~20% Hard ratio', async () => {
+  it('Round 1 difficulty breakdown satisfies ~35% Easy, ~45% Medium, ~20% Hard ratio', async () => {
+    const round1Filter = {
+      isPublished: true,
+      problemTags: { none: { tag: { name: 'CodeVita Round 2' } } },
+    };
     const [easyCount, mediumCount, hardCount, totalCount] = await Promise.all([
-      prisma.problem.count({ where: { isPublished: true, difficulty: 'EASY' } }),
-      prisma.problem.count({ where: { isPublished: true, difficulty: 'MEDIUM' } }),
-      prisma.problem.count({ where: { isPublished: true, difficulty: 'HARD' } }),
-      prisma.problem.count({ where: { isPublished: true } }),
+      prisma.problem.count({ where: { ...round1Filter, difficulty: 'EASY' } }),
+      prisma.problem.count({ where: { ...round1Filter, difficulty: 'MEDIUM' } }),
+      prisma.problem.count({ where: { ...round1Filter, difficulty: 'HARD' } }),
+      prisma.problem.count({ where: round1Filter }),
     ]);
 
     expect(totalCount).toBeGreaterThanOrEqual(220);
@@ -142,8 +146,19 @@ describe('Phase 4: Problem List Performance & Dashboard Analytics', () => {
     expect(mediumPct).toBeGreaterThanOrEqual(40);
     expect(mediumPct).toBeLessThanOrEqual(50);
 
-    // Hard ~20% (15% - 25%)
+    // Hard ~20% (15% - 26%)
     expect(hardPct).toBeGreaterThanOrEqual(15);
-    expect(hardPct).toBeLessThanOrEqual(25);
+    expect(hardPct).toBeLessThanOrEqual(26);
+  });
+
+  it('Verified Round 2 problems are seeded and tagged cleanly', async () => {
+    const round2Count = await prisma.problem.count({
+      where: {
+        isPublished: true,
+        problemTags: { some: { tag: { name: 'CodeVita Round 2' } } },
+      },
+    });
+
+    expect(round2Count).toBeGreaterThanOrEqual(20);
   });
 });

@@ -1,0 +1,69 @@
+{
+  "id": "cv241",
+  "slug": "cv241-cubemid",
+  "title": "Cubemid",
+  "difficulty": "MEDIUM",
+  "topics": [
+    "CodeVita Round 2",
+    "CodeVita Season 13 Round 2",
+    "Graphs & Trees",
+    "Matrices & Grids"
+  ],
+  "timeLimitMs": 1000,
+  "memoryLimitKb": 262144,
+  "statement": "Deep beneath ancient sands lies Cubemid, an `S x S x S` 3D grid of interconnected chambers indexed `(Layer, Row, Column)` (0-indexed from front layer `0` to back layer `S-1`, top row `0` to bottom row `S-1`).\n\nEach chamber is marked with one of:\n- `E`: Empty space (impassable)\n- `D`: Flat floor connecting to adjacent `D` chambers (left, right, front, back in the same row `Row`) and accessible slopes\n- `R`: Diagonal slope connecting `(l, r, c)` to `(l, r-1, c+1)` and `(l, r+1, c-1)`\n- `L`: Diagonal slope connecting `(l, r, c)` to `(l, r-1, c-1)` and `(l, r+1, c+1)`\n- `F`: Layer slope connecting `(l, r, c)` to `(l+1, r+1, c)` and `(l-1, r-1, c)`\n- `B`: Layer slope connecting `(l, r, c)` to `(l+1, r-1, c)` and `(l-1, r+1, c)`\n\nDetermine the minimum number of steps required to travel from the starting chamber to the gold chamber.",
+  "inputFormat": "Line 1: integer `S`.\nNext `S * S` lines: each line has `S` characters (`E, D, R, L, F, B`), given layer by layer from Layer `0` to Layer `S-1`.\nSecond-last line: three integers `sl sr sc` (start chamber).\nLast line: three integers `el er ec` (gold chamber).",
+  "outputFormat": "Single integer indicating the minimum number of steps to reach the gold chamber (or `-1` if unreachable).",
+  "constraints": "3 <= S <= 10",
+  "sampleCases": [
+    {
+      "input": "3\nDEE\nELD\nEEE\nEEE\nEED\nEEE\nEEE\nEED\nDRE\n0 0 0\n2 2 0",
+      "expectedOutput": "6",
+      "explanation": "Path traverses (0,0,0)->(0,1,1)->(0,1,2)->(1,1,2)->(2,1,2)->(2,2,1)->(2,2,0) in 6 steps."
+    },
+    {
+      "input": "4\nDEEE\nELEE\nEELD\nEEEE\nDEEE\nEEEE\nEEED\nEEEE\nDEEE\nEEEE\nEEED\nEEEE\nDEEE\nELEE\nEELD\nEEEE\n0 0 0\n2 2 3",
+      "expectedOutput": "5",
+      "explanation": "Traverses L slopes down to row 2 and across layers to (2,2,3) in 5 steps."
+    },
+    {
+      "input": "3\nDEE\nEEE\nEED\nEEE\nFEE\nEEB\nEEE\nDDD\nEEE\n0 0 0\n0 2 2",
+      "expectedOutput": "6",
+      "explanation": "Uses F and B ramps across layers to reach (0,2,2) in 6 steps."
+    }
+  ],
+  "hiddenCases": [
+    {
+      "input": "3\nDDD\nEEE\nEEE\nEEE\nEEE\nEEE\nEEE\nEEE\nEEE\n0 0 0\n0 0 2",
+      "expectedOutput": "2"
+    },
+    {
+      "input": "3\nDED\nEEE\nEEE\nEEE\nEEE\nEEE\nEEE\nEEE\nEEE\n0 0 0\n0 0 2",
+      "expectedOutput": "-1"
+    },
+    {
+      "input": "3\nDEE\nELE\nEED\nEEE\nEEE\nEEE\nEEE\nEEE\nEEE\n0 0 0\n0 2 2",
+      "expectedOutput": "2"
+    },
+    {
+      "input": "3\nDDD\nEEE\nEEE\nDDD\nEEE\nEEE\nDDD\nEEE\nEEE\n0 0 0\n2 0 2",
+      "expectedOutput": "4"
+    },
+    {
+      "input": "3\nDDD\nELE\nEED\nDDD\nFEE\nEED\nDDD\nDDD\nEEE\n0 0 0\n2 1 2",
+      "expectedOutput": "4"
+    },
+    {
+      "input": "4\nDDDD\nEEEE\nEEEE\nEEEE\nDEEE\nEEEE\nEEEE\nEEEE\nDEEE\nEEEE\nEEEE\nEEEE\nDDDD\nEEEE\nEEEE\nEEEE\n0 0 3\n3 0 3",
+      "expectedOutput": "9"
+    },
+    {
+      "input": "3\nDEE\nELE\nEEE\nEEE\nEEE\nEER\nEEE\nEEE\nDDD\n0 0 0\n0 0 0",
+      "expectedOutput": "0"
+    },
+    {
+      "input": "3\nDEE\nRRE\nEED\nEEE\nFEE\nEEB\nEEE\nDDD\nEED\n0 0 0\n2 2 2",
+      "expectedOutput": "6"
+    }
+  ]
+}

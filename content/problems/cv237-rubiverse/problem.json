@@ -1,0 +1,64 @@
+{
+  "id": "cv237",
+  "slug": "cv237-rubiverse",
+  "title": "Rubiverse",
+  "difficulty": "HARD",
+  "topics": [
+    "CodeVita Round 2",
+    "CodeVita Season 13 Round 2",
+    "Matrices & Grids",
+    "Simulation & Bit Manipulation"
+  ],
+  "timeLimitMs": 1000,
+  "memoryLimitKb": 262144,
+  "statement": "In the mystical land of Rubiverse, every puzzle master owns a custom `2x2` Rubik's Cube inscribed with lowercase alphabets. A `4x4` net layout of the unfolded cube is given using `.` for empty cells and 6 distinct uppercase letters (`A`-`Z`) for the six faces.\n\nScanning the `4x4` net left-to-right, top-to-bottom orders the 6 faces. A 24-character string gives the `2x2` characters (4 per face in row-major order: top-left, top-right, bottom-left, bottom-right) for those 6 faces in that order.\n\nWhen the net is folded cleanly into a 3D cube (bending each face 90° backward into the cube), any three faces listed in the query meet at a unique corner vertex. Print the 3 lowercase characters present at that shared corner on those three faces, in the exact order the faces appear in the query.",
+  "inputFormat": "First 4 lines: `4x4` net layout (`A`-`Z` for faces, `.` for empty).\nLine 5: 24-character string of lowercase face characters.\nLine 6: 3-character string of uppercase face labels specifying the target corner.",
+  "outputFormat": "Print the 3 lowercase characters meeting at the specified corner, in the order of the faces in Line 6.",
+  "constraints": "4x4 valid cube net with 6 distinct uppercase face letters and 24 lowercase stickers.",
+  "sampleCases": [
+    {
+      "input": ".E..\nABCD\n.F..\n....\nabcdefghijklmnopqrstuvwx\nABE",
+      "expectedOutput": "fic",
+      "explanation": "Folding the T-cross net brings corner stickers 'f' (on A), 'i' (on B), and 'c' (on E) together."
+    },
+    {
+      "input": "..FR\n.LD.\n..B.\n..T.\nzaqwsxedcvfrtgbnhyujmkio\nFTR",
+      "expectedOutput": "aos",
+      "explanation": "Folding the net aligns corner FTR with stickers 'a', 'o', and 's'."
+    }
+  ],
+  "hiddenCases": [
+    {
+      "input": ".E..\nABCD\n.F..\n....\nabcdefghijklmnopqrstuvwx\nAEF",
+      "expectedOutput": ""
+    },
+    {
+      "input": ".E..\nABCD\n.F..\n....\nabcdefghijklmnopqrstuvwx\nADE",
+      "expectedOutput": "era"
+    },
+    {
+      "input": ".E..\nABCD\n.F..\n....\nabcdefghijklmnopqrstuvwx\nBCD",
+      "expectedOutput": ""
+    },
+    {
+      "input": "..FR\n.LD.\n..B.\n..T.\nzaqwsxedcvfrtgbnhyujmkio\nFLT",
+      "expectedOutput": "zci"
+    },
+    {
+      "input": "..FR\n.LD.\n..B.\n..T.\nzaqwsxedcvfrtgbnhyujmkio\nLDB",
+      "expectedOutput": "rbh"
+    },
+    {
+      "input": "A...\nBCDE\n...F\n....\nabcdefghijklmnopqrstuvwx\nABC",
+      "expectedOutput": "dfi"
+    },
+    {
+      "input": "A...\nBCDE\n...F\n....\nabcdefghijklmnopqrstuvwx\nEDF",
+      "expectedOutput": "spu"
+    },
+    {
+      "input": ".AB.\n..C.\n..DE\n..F.\nabcdefghijklmnopqrstuvwx\nACE",
+      "expectedOutput": ""
+    }
+  ]
+}

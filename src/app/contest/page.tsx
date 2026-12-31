@@ -34,6 +34,7 @@ export default function ContestLobbyPage() {
   const [customEasy, setCustomEasy] = useState(1);
   const [customMedium, setCustomMedium] = useState(1);
   const [customHard, setCustomHard] = useState(1);
+  const [customRoundPool, setCustomRoundPool] = useState<'ALL' | 'ROUND_1' | 'ROUND_2'>('ALL');
 
   useEffect(() => {
     async function loadContests() {
@@ -52,7 +53,17 @@ export default function ContestLobbyPage() {
     loadContests();
   }, []);
 
-  const handleStartPreset = async (presetType: 'STANDARD_90' | 'STANDARD_180' | 'SEASON_14_MOCKVITA_1' | 'SEASON_14_MOCKVITA_2') => {
+  type ContestPresetType =
+    | 'STANDARD_90'
+    | 'STANDARD_180'
+    | 'SEASON_14_MOCKVITA_1'
+    | 'SEASON_14_MOCKVITA_2'
+    | 'SEASON_13_ROUND_2_A'
+    | 'SEASON_13_ROUND_2_B'
+    | 'SEASON_12_ROUND_2'
+    | 'ROUND_2_QUALIFIER';
+
+  const handleStartPreset = async (presetType: ContestPresetType) => {
     if (!session) {
       router.push('/login?callbackUrl=/contest');
       return;
@@ -96,6 +107,7 @@ export default function ContestLobbyPage() {
         body: JSON.stringify({
           presetType: 'CUSTOM',
           durationMinutes: customDuration,
+          roundPool: customRoundPool,
           difficultyMix: {
             EASY: customEasy,
             MEDIUM: customMedium,
@@ -146,8 +158,22 @@ export default function ContestLobbyPage() {
         </button>
       </div>
 
-      {/* Preset Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {/* Round 1 & MockVita Presets */}
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-bold text-white">Round 1 &amp; MockVita Simulations</h2>
+            <p className="text-xs text-slate-400">
+              Complete Season 14 MockVita sets and Round 1 balanced simulations drawn from 232 Round 1 problems.
+            </p>
+          </div>
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
+            Ready for Round 1 Practice
+          </span>
+        </div>
+
+        {/* Preset Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {/* Preset 0: CodeVita Season 14 MockVita 1 */}
         <div className="p-6 rounded-2xl bg-gradient-to-b from-teal-950/40 via-slate-900 to-slate-900 border border-teal-800/60 hover:border-teal-500 transition-all flex flex-col justify-between space-y-6 shadow-xl relative overflow-hidden group">
           <div className="absolute top-0 right-0 transform translate-x-4 -translate-y-4 w-28 h-28 bg-teal-500/10 rounded-full blur-2xl group-hover:bg-teal-500/25 transition" />
@@ -339,6 +365,86 @@ export default function ContestLobbyPage() {
             <span>{starting ? 'Starting Contest...' : 'Start 180-Min Simulation'}</span>
           </button>
         </div>
+        </div>
+      </div>
+
+      {/* Verified Round 2 Presets */}
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-bold text-white">Verified CodeVita Round 2 Simulations</h2>
+            <p className="text-xs text-slate-400">
+              Official Round 2 track from verified Season 11, 12, and 13 Round 2 problems (Season 14 Round 2 has not happened yet).
+            </p>
+          </div>
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/30">
+            21 Verified R2 Problems
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            {
+              id: 'SEASON_13_ROUND_2_A' as ContestPresetType,
+              badge: 'S13 R2 • SET A',
+              title: 'Season 13 Round 2 Set A',
+              desc: 'Verified Season 13 Round 2 simulation featuring graph/grid, geometric folding, and multi-constraint logic.',
+              meta: '180 Minutes • Verified S13 R2',
+              btn: 'Start S13 R2 Set A',
+            },
+            {
+              id: 'SEASON_13_ROUND_2_B' as ContestPresetType,
+              badge: 'S13 R2 • SET B',
+              title: 'Season 13 Round 2 Set B',
+              desc: 'Second verified Season 13 Round 2 qualifier set covering 3D geometry, clock simulation, and shooters.',
+              meta: '180 Minutes • Verified S13 R2',
+              btn: 'Start S13 R2 Set B',
+            },
+            {
+              id: 'SEASON_12_ROUND_2' as ContestPresetType,
+              badge: 'S12 R2 • ARCHIVE',
+              title: 'Season 12 Round 2 Official',
+              desc: 'Full 6-problem Season 12 Round 2 archive including Cargo Shipping, Bands 3, and Chess Key.',
+              meta: '180 Minutes • 6 R2 Problems',
+              btn: 'Start S12 Round 2',
+            },
+            {
+              id: 'ROUND_2_QUALIFIER' as ContestPresetType,
+              badge: 'MULTI-SEASON R2',
+              title: 'Round 2 Qualifier Mix',
+              desc: 'Adaptive 180-minute qualifier drawn exclusively from verified Season 11–13 Round 2 challenges.',
+              meta: '180 Minutes • R2 Pool Only',
+              btn: 'Start Qualifier Mix',
+            },
+          ].map((preset) => (
+            <div
+              key={preset.id}
+              className="p-6 rounded-2xl bg-slate-900/90 border border-indigo-500/25 hover:border-indigo-400/50 transition flex flex-col justify-between space-y-5"
+            >
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                    {preset.badge}
+                  </span>
+                  <span className="text-[11px] font-medium text-emerald-400">Verified</span>
+                </div>
+                <h3 className="text-base font-bold text-white">{preset.title}</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">{preset.desc}</p>
+              </div>
+              <div className="space-y-3">
+                <div className="text-[11px] text-slate-400 font-medium">{preset.meta}</div>
+                <button
+                  onClick={() => handleStartPreset(preset.id)}
+                  disabled={starting}
+                  className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold text-xs flex items-center justify-center space-x-2 transition shadow-lg shadow-indigo-600/20"
+                >
+                  <Play className="w-4 h-4 fill-white" />
+                  <span>{starting ? 'Starting Contest...' : preset.btn}</span>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Past Contest Attempts Section */}
@@ -458,6 +564,46 @@ export default function ContestLobbyPage() {
                   onChange={(e) => setCustomDuration(parseInt(e.target.value))}
                   className="w-full accent-blue-500"
                 />
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-xs font-semibold text-slate-300 block">
+                  Question Pool Track:
+                </label>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { id: 'ALL' as const, label: 'All Tracks' },
+                    { id: 'ROUND_1' as const, label: 'Round 1' },
+                    { id: 'ROUND_2' as const, label: 'Verified R2' },
+                  ].map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => {
+                        setCustomRoundPool(opt.id);
+                        if (opt.id === 'ROUND_2') {
+                          setCustomEasy(0);
+                          if (customMedium + customHard === 0) {
+                            setCustomMedium(2);
+                            setCustomHard(1);
+                          }
+                        }
+                      }}
+                      className={`py-1.5 px-2.5 rounded-lg text-xs font-semibold border transition ${
+                        customRoundPool === opt.id
+                          ? 'bg-indigo-600/20 text-indigo-300 border-indigo-500/40'
+                          : 'bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-700'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+                {customRoundPool === 'ROUND_2' && (
+                  <p className="text-[11px] text-indigo-300">
+                    Verified Round 2 pool contains Medium &amp; Hard challenges only (Easy set to 0).
+                  </p>
+                )}
               </div>
 
               <div className="space-y-2">

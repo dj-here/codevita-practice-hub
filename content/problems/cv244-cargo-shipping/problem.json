@@ -1,0 +1,64 @@
+{
+  "id": "cv244",
+  "slug": "cv244-cargo-shipping",
+  "title": "Cargo Shipping",
+  "difficulty": "MEDIUM",
+  "topics": [
+    "CodeVita Round 2",
+    "CodeVita Season 12 Round 2",
+    "Graphs & Trees",
+    "Simulation & Bit Manipulation"
+  ],
+  "timeLimitMs": 1000,
+  "memoryLimitKb": 262144,
+  "statement": "At a busy airport, a conveyor belt tree routes goods from flight gates to a central `warehouse`. Each junction connects to incoming paths from child junctions or gates, but can only keep **one** incoming path open at a time (opening a new path closes the previous one).\n\nInitially all paths are closed. Each junction can be switched at most `K` times total. If routing an incoming item from its gate to `warehouse` requires switching any junction that has already reached `K` switches, that item cannot pass and must be manually carried to the warehouse at cost `cost[i]` (without switching any junctions along its path).\n\nProcess the goods sequentially from left to right and compute the total manual shifting cost.",
+  "inputFormat": "Line 1: integer `N`, number of conveyor description lines (given in arbitrary order).\nNext `N` lines: `<junction_id> <child_1> <child_2> ...` describing directed edges flowing from child gates/junctions to `<junction_id>`.\nNext line: space-separated gate names for incoming items.\nNext line: space-separated manual shifting costs for each item.\nLast line: integer `K`, switching limit per junction.",
+  "outputFormat": "Single integer representing the total manual shifting cost.",
+  "constraints": "1 <= goods <= 50\n1 <= junctions <= 50\n1 <= K <= 10\n1 <= cost[i] <= 100",
+  "sampleCases": [
+    {
+      "input": "6\nwarehouse jun1 jun3\njun1 jun2\njun2 jun4 jun6\njun4 flyhigh\njun6 jetstream falconflies\njun3 bharataero\nflyhigh falconflies bharataero jetstream flyhigh bharataero\n4 2 9 15 7 3\n2",
+      "expectedOutput": "22",
+      "explanation": "Warehouse locks after 2 switches; jetstream (15) and flyhigh (7) are carried manually for cost 22."
+    },
+    {
+      "input": "4\nwarehouse jun1\njun1 thunderbird jun2 jun3\njun2 aeronova\njun3 jetstream starwing\njetstream starwing aeronova jetstream jetstream thunderbird aeronova jetstream thunderbird aeronova\n9 6 3 12 15 7 2 6 3 4\n3",
+      "expectedOutput": "16",
+      "explanation": "jun1 locks after 3 switches, leaving thunderbird/aeronova items for manual cost 7+2+3+4 = 16."
+    }
+  ],
+  "hiddenCases": [
+    {
+      "input": "2\nwarehouse j1\nj1 g1 g2\ng1 g2 g1 g2\n10 20 30 40\n1",
+      "expectedOutput": "60"
+    },
+    {
+      "input": "2\nwarehouse j1\nj1 g1 g2\ng1 g2 g1 g2\n10 20 30 40\n2",
+      "expectedOutput": "30"
+    },
+    {
+      "input": "3\nwarehouse a b\na g1 g2\nb g3\ng1 g2 g1 g3 g1 g3\n5 8 10 12 7 3\n2",
+      "expectedOutput": "17"
+    },
+    {
+      "input": "1\nwarehouse g1 g2 g3\ng1 g2 g3 g1 g2\n10 20 30 40 50\n2",
+      "expectedOutput": "70"
+    },
+    {
+      "input": "4\nwarehouse j1 j2\nj1 j3\nj3 g1 g2\nj2 g3 g4\ng1 g3 g2 g4 g1 g2\n4 6 8 10 12 14\n1",
+      "expectedOutput": "38"
+    },
+    {
+      "input": "3\nwarehouse x\nx y\ny g1 g2\ng1 g1 g2 g1 g2\n100 50 25 10 5\n2",
+      "expectedOutput": "10"
+    },
+    {
+      "input": "2\nj1 g1 g2\nwarehouse j1 g3\ng1 g3 g2 g1 g3\n11 22 33 44 55\n2",
+      "expectedOutput": "77"
+    },
+    {
+      "input": "1\nwarehouse g1\ng1 g1 g1\n5 10 15\n1",
+      "expectedOutput": "0"
+    }
+  ]
+}

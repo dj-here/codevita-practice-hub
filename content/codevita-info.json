@@ -2,34 +2,103 @@
   "portalUrl": "https://codevita.tcsapps.com",
   "contestName": "TCS CodeVita",
   "season": "Season 14",
-  "activeRound": "MockVita 1 & 2",
-  "lastVerified": "2026-11-20",
+  "activeRound": "Round 1 Results Live • Round 2 Preparation",
+  "lastVerified": "2026-12-31",
   "eligibility": {
     "targetAudience": "Undergraduate and postgraduate students in engineering, science, and related disciplines",
-    "graduationYears": [2024, 2025, 2026, 2027],
+    "graduationYears": [2027, 2028, 2029, 2030],
     "allowedLanguages": ["C", "C++", "Java", "Python"]
   },
   "stages": [
     {
-      "name": "Practice & MockVita",
-      "description": "Timed platform warm-up to familiarize contestants with environment and sample problem structures.",
+      "name": "Practice & MockVita (Round 1 Warm-Up)",
+      "description": "232 Round 1 practice problems including Season 14 MockVita 1 & 2 full simulations.",
       "durationMinutes": 180
     },
     {
-      "name": "Pre-Qualifier Round",
-      "description": "Zonal contest rounds (6 hours) featuring 6 algorithmic problem statements.",
-      "durationMinutes": 360
+      "name": "Round 1 (Pre-Qualifier)",
+      "description": "3-hour algorithmic round (completed Dec 11–12, 2026 for Season 14; results live on portal).",
+      "durationMinutes": 180
     },
     {
-      "name": "Qualifier Round",
-      "description": "Global qualifier round for top performers from the Pre-Qualifier stage.",
-      "durationMinutes": 360
+      "name": "Round 2 (Qualifier Round)",
+      "description": "Advanced qualifier round for top Round 1 coders. Season 14 Round 2 schedule and non-traditional tech specifications will be announced post-Round 1.",
+      "durationMinutes": 180
     },
     {
-      "name": "Grand Finale",
-      "description": "Live competitive round at TCS campus with top global finalists.",
-      "durationMinutes": 360
+      "name": "Round 3 & Grand Finale",
+      "description": "Global finals with top international qualifiers competing live.",
+      "durationMinutes": 180
     }
   ],
+  "round2Updates": {
+    "season14Status": "Round 1 Results Are Live on codevita.tcsapps.com (Round 1 held Dec 11–12, 2026). Season 14 Round 2 has not yet been conducted as of Dec 31, 2026.",
+    "whatsNew": [
+      {
+        "title": "3-Hour Contest Duration",
+        "detail": "Season 14 standardizes competitive rounds to 3 hours (180 minutes), replacing the legacy 6-hour format."
+      },
+      {
+        "title": "Technologies Beyond Traditional Programming",
+        "detail": "Official TCS Season 14 guidelines explicitly state: 'Rounds 2 and 3 may involve technologies beyond traditional programming — More details to be revealed after Round 1.'"
+      },
+      {
+        "title": "4 Permitted Languages",
+        "detail": "Only C, C++, Java, and Python are permitted in Season 14."
+      },
+      {
+        "title": "Code Attribution & Private Test Grading",
+        "detail": "Compile & Run checks public sample cases only; ranking depends on passing hidden private test cases. External code references must cite precise URLs via the portal's attribution option."
+      },
+      {
+        "title": "Session Timeout & Local Backups",
+        "detail": "Official portal sessions expire after 15 minutes of inactivity and closing the browser discards unsaved editor code; global contest timers keep running across problem switches."
+      }
+    ],
+    "verifiedArchives": [
+      {
+        "season": "Season 13 Round 2 (Nov 2025)",
+        "count": 11,
+        "tag": "CodeVita Season 13 Round 2",
+        "problems": [
+          "Ascii Homes",
+          "Isha And Nisha",
+          "2D Jenga",
+          "Wall Shooter",
+          "Rubiverse",
+          "InterStellar",
+          "Fun With Clock",
+          "Folded Area",
+          "Cubemid",
+          "Bubble Shooter",
+          "Minimum Holes"
+        ]
+      },
+      {
+        "season": "Season 12 Round 2 (2024–2025)",
+        "count": 6,
+        "tag": "CodeVita Season 12 Round 2",
+        "problems": [
+          "Cargo Shipping",
+          "Agilan's Project",
+          "Bands 3",
+          "Maximum Strength",
+          "Min Office Hours",
+          "Chess Key"
+        ]
+      },
+      {
+        "season": "Season 11 Round 2 (Jan 2024)",
+        "count": 4,
+        "tag": "CodeVita Season 11 Round 2",
+        "problems": [
+          "Christmas Tower",
+          "Clash of Clans",
+          "Getaway Gala",
+          "SubString Quest"
+        ]
+      }
+    ]
+  },
   "disclaimer": "All contest schedules, registration deadlines, and eligibility criteria are subject to official verification on the official TCS CodeVita portal. Always consult codevita.tcsapps.com for official notices."
 }

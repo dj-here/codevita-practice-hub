@@ -1,0 +1,64 @@
+{
+  "id": "cv253",
+  "slug": "cv253-substring-quest",
+  "title": "SubString Quest",
+  "difficulty": "MEDIUM",
+  "topics": [
+    "CodeVita Round 2",
+    "CodeVita Season 11 Round 2",
+    "Strings & Parsing",
+    "Greedy Algorithms"
+  ],
+  "timeLimitMs": 1000,
+  "memoryLimitKb": 262144,
+  "statement": "Raju is given two case-sensitive strings `S1` and `S2`. He must partition `S1` into the **fewest possible contiguous substrings** such that every substring appears as a contiguous substring of `S2` in either its original or reversed order.\n\nWhen multiple minimum partitions exist, maximize the length of the current leftmost substring greedily.\n\nPrint the partitioned substrings joined by `'|'`, or `Impossible` if `S1` cannot be partitioned.",
+  "inputFormat": "Line 1: string `S1`.\nLine 2: string `S2`.",
+  "outputFormat": "Partitioned string separated by `'|'`, or `Impossible`.",
+  "constraints": "1 <= |S1|, |S2| <= 10000\nCase-sensitive letters only.",
+  "sampleCases": [
+    {
+      "input": "VaisHnavI\nVIvekanandaJasHnavi",
+      "expectedOutput": "V|a|i|sHnav|I",
+      "explanation": "Each piece appears forward or reversed in S2."
+    },
+    {
+      "input": "sudHanShu\nqniwprvAvnaHSsH",
+      "expectedOutput": "Impossible",
+      "explanation": "Character 'u' is missing from S2."
+    }
+  ],
+  "hiddenCases": [
+    {
+      "input": "vanaja\nrvanpnaja",
+      "expectedOutput": "van|aja"
+    },
+    {
+      "input": "abc\ncba",
+      "expectedOutput": "abc"
+    },
+    {
+      "input": "abacaba\nabac",
+      "expectedOutput": "abac|aba"
+    },
+    {
+      "input": "HelloWorld\nddlroWolleH",
+      "expectedOutput": "HelloWorld"
+    },
+    {
+      "input": "CodeVita\natiVedoC",
+      "expectedOutput": "CodeVita"
+    },
+    {
+      "input": "XYZ\nxyZ",
+      "expectedOutput": "Impossible"
+    },
+    {
+      "input": "aaaa\naa",
+      "expectedOutput": "aa|aa"
+    },
+    {
+      "input": "abracadabra\narbadacarba",
+      "expectedOutput": "abracadabra"
+    }
+  ]
+}

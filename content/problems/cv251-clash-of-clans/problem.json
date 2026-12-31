@@ -1,0 +1,63 @@
+{
+  "id": "cv251",
+  "slug": "cv251-clash-of-clans",
+  "title": "Clash of Clans",
+  "difficulty": "MEDIUM",
+  "topics": [
+    "CodeVita Round 2",
+    "CodeVita Season 11 Round 2",
+    "Dynamic Programming"
+  ],
+  "timeLimitMs": 1000,
+  "memoryLimitKb": 262144,
+  "statement": "You are assembling an army for a raid in Clash of Clans. There are `N` troop types, each with damage per second `D[i]`, barrack space `S[i]`, and category `C[i]`.\n\nYou may pick **at most one troop from each category**, and total barrack space must not exceed `B`. Maximize total damage per second.",
+  "inputFormat": "Line 1: space-separated integers `D[i]`.\nLine 2: space-separated integers `S[i]`.\nLine 3: space-separated integers `C[i]`.\nLine 4: integer `B`, barrack capacity.",
+  "outputFormat": "Single integer representing the maximum achievable damage per second.",
+  "constraints": "1 <= length <= 100\n1 <= categories <= 20\n1 <= B <= sum(S)",
+  "sampleCases": [
+    {
+      "input": "8 9 4 9 1 8 1 5 6 8\n2 5 7 2 3 4 5 9 3 8\n4 2 2 3 4 3 2 1 2 1\n10",
+      "expectedOutput": "26",
+      "explanation": "Choosing category 4 (D=8,S=2), category 2 (D=9,S=5), category 3 (D=9,S=2) gives 26 within size 9 <= 10."
+    },
+    {
+      "input": "6 8 2 1 5 1 2 2 3 10\n5 9 2 2 1 2 2 3 3 4\n1 3 4 4 3 1 2 2 3 4\n10",
+      "expectedOutput": "21",
+      "explanation": "Picking category 1 (6,5), category 3 (5,1), category 4 (10,4) gives 21 in size 10."
+    }
+  ],
+  "hiddenCases": [
+    {
+      "input": "10 20 30\n5 5 5\n1 1 1\n10",
+      "expectedOutput": "30"
+    },
+    {
+      "input": "10 20 30\n4 5 6\n1 2 3\n10",
+      "expectedOutput": "40"
+    },
+    {
+      "input": "5 10 15 20\n2 3 4 5\n1 2 1 2\n7",
+      "expectedOutput": "25"
+    },
+    {
+      "input": "100 50 40 30\n10 5 5 5\n1 2 3 4\n15",
+      "expectedOutput": "150"
+    },
+    {
+      "input": "7 8 9 10 11\n3 4 5 6 7\n1 2 3 4 5\n12",
+      "expectedOutput": "24"
+    },
+    {
+      "input": "15 25 10 30 20\n3 6 2 7 5\n1 1 2 2 3\n10",
+      "expectedOutput": "45"
+    },
+    {
+      "input": "12 14 16 18\n4 5 6 7\n1 1 2 2\n5",
+      "expectedOutput": "14"
+    },
+    {
+      "input": "50\n10\n1\n10",
+      "expectedOutput": "50"
+    }
+  ]
+}

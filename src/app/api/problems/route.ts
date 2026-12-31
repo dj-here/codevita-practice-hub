@@ -11,6 +11,7 @@ export async function GET(req: Request) {
     const search = searchParams.get('search') || '';
     const difficulty = searchParams.get('difficulty') || '';
     const tag = searchParams.get('tag') || '';
+    const round = searchParams.get('round') || ''; // 'ROUND_1', 'ROUND_2', or ''
     const status = searchParams.get('status') || ''; // 'solved', 'attempted', 'unsolved'
     const sort = searchParams.get('sort') || 'id-asc';
     const page = Math.max(1, parseInt(searchParams.get('page') || '1'));
@@ -38,25 +39,57 @@ export async function GET(req: Request) {
       isPublished: true,
     };
 
+    const andConditions: any[] = [];
+
     if (search.trim()) {
-      where.OR = [
-        { title: { contains: search.trim() } },
-        { statement: { contains: search.trim() } },
-      ];
+      andConditions.push({
+        OR: [
+          { title: { contains: search.trim() } },
+          { statement: { contains: search.trim() } },
+        ],
+      });
     }
 
     if (difficulty) {
       where.difficulty = difficulty.toUpperCase();
     }
 
-    if (tag) {
-      where.problemTags = {
-        some: {
-          tag: {
-            name: { equals: tag },
+    if (round === 'ROUND_2') {
+      andConditions.push({
+        problemTags: {
+          some: {
+            tag: {
+              name: { equals: 'CodeVita Round 2' },
+            },
           },
         },
-      };
+      });
+    } else if (round === 'ROUND_1') {
+      andConditions.push({
+        problemTags: {
+          none: {
+            tag: {
+              name: { equals: 'CodeVita Round 2' },
+            },
+          },
+        },
+      });
+    }
+
+    if (tag) {
+      andConditions.push({
+        problemTags: {
+          some: {
+            tag: {
+              name: { equals: tag },
+            },
+          },
+        },
+      });
+    }
+
+    if (andConditions.length > 0) {
+      where.AND = andConditions;
     }
 
     // Filter by solved / attempted / unsolved status if requested and logged in

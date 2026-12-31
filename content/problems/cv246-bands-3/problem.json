@@ -1,0 +1,64 @@
+{
+  "id": "cv246",
+  "slug": "cv246-bands-3",
+  "title": "Bands 3",
+  "difficulty": "HARD",
+  "topics": [
+    "CodeVita Round 2",
+    "CodeVita Season 12 Round 2",
+    "Simulation & Bit Manipulation",
+    "Graphs & Trees"
+  ],
+  "timeLimitMs": 1000,
+  "memoryLimitKb": 262144,
+  "statement": "Two closed friendship bands lie inside a 3D `S x S x S` cube indexed `(ly, y, x)` (`0 <= ly, y, x < S`). Each band is specified by a starting cell and a closed sequence of unit moves:\n- `u`: `y - 1` (up)\n- `d`: `y + 1` (down)\n- `b`: `ly + 1` (deeper into cube)\n- `f`: `ly - 1` (closer to front)\n- `r`: `x + 1` (right)\n- `l`: `x - 1` (left)\n\nNo cell may be occupied by both bands, and the bands cannot be separated without cutting if they are topologically interlocked in 3D space.\n\nIf the bands overlap, leave the cube, or are interlocked, print `Impossible`. Otherwise, print `max(count(band1 above band2), count(band2 above band1))` where cell `(ly1, y1, x1)` is above `(ly2, y2, x2)` iff `ly1 == ly2`, `x1 == x2`, and `y1 < y2`.",
+  "inputFormat": "Line 1: integer `S`.\nLine 2: `ly y x` starting position of Band 1.\nLine 3: movement sequence of Band 1.\nLine 4: `ly y x` starting position of Band 2.\nLine 5: movement sequence of Band 2.",
+  "outputFormat": "Single integer maximum above-count if separable, else `Impossible`.",
+  "constraints": "4 <= S < 40",
+  "sampleCases": [
+    {
+      "input": "4\n1 0 1\ndddrrbuuullf\n0 1 0\nrrbbbllfff",
+      "expectedOutput": "Impossible",
+      "explanation": "Band 1 and Band 2 are topologically interlocked like two chain links."
+    },
+    {
+      "input": "4\n0 0 0\nrrrbbblllfff\n0 1 0\nrrrbbblllfff",
+      "expectedOutput": "12",
+      "explanation": "Band 1 sits directly above Band 2 with 12 aligned cells and linking number 0."
+    }
+  ],
+  "hiddenCases": [
+    {
+      "input": "5\n1 1 1\nddrrruuull\n0 2 2\nbbbrfffl",
+      "expectedOutput": "Impossible"
+    },
+    {
+      "input": "5\n0 0 0\nrrrrbbbbllllffff\n0 2 0\nrrrrbbbbllllffff",
+      "expectedOutput": "16"
+    },
+    {
+      "input": "5\n0 0 0\nrrrrddddlllluuuu\n0 1 1\nrrddlluu",
+      "expectedOutput": "8"
+    },
+    {
+      "input": "6\n1 0 1\nrrddlluu\n1 3 1\nrrddlluu",
+      "expectedOutput": "22"
+    },
+    {
+      "input": "6\n1 1 1\nrrddlluu\n2 2 2\nbbddffuu",
+      "expectedOutput": "0"
+    },
+    {
+      "input": "6\n0 0 0\nrrbbllff\n0 0 3\nrrddlluu",
+      "expectedOutput": "0"
+    },
+    {
+      "input": "5\n0 0 0\nrrddlluu\n0 0 3\nrdlu",
+      "expectedOutput": "0"
+    },
+    {
+      "input": "6\n1 0 1\ndddrrbuuullf\n0 1 0\nrrbbbllfff",
+      "expectedOutput": "Impossible"
+    }
+  ]
+}

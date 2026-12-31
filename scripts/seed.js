@@ -62,6 +62,10 @@ async function main() {
     { name: 'Simulation & Bit Manipulation', slug: 'simulation-bit-manipulation', description: 'Clockwise/Counter-Clockwise Shifts, Bitmasks, Game Simulation' },
     { name: 'CodeVita Season 14 MockVita 1', slug: 'codevita-season-14-mockvita-1', description: 'Official problem statements from TCS CodeVita Season 14 MockVita 1 (Problems A to F).' },
     { name: 'CodeVita Season 14 MockVita 2', slug: 'codevita-season-14-mockvita-2', description: 'Official problem statements from TCS CodeVita Season 14 MockVita 2 (Problems A to F).' },
+    { name: 'CodeVita Round 2', slug: 'codevita-round-2', description: 'Verified authentic problem bank from TCS CodeVita Round 2 (Qualifier Round).' },
+    { name: 'CodeVita Season 13 Round 2', slug: 'codevita-season-13-round-2', description: 'Verified problems from TCS CodeVita Season 13 Round 2 (November 2025).' },
+    { name: 'CodeVita Season 12 Round 2', slug: 'codevita-season-12-round-2', description: 'Verified problems from TCS CodeVita Season 12 Round 2.' },
+    { name: 'CodeVita Season 11 Round 2', slug: 'codevita-season-11-round-2', description: 'Verified problems from TCS CodeVita Season 11 Round 2 (January 2024).' },
   ];
 
   for (const tag of tags) {
@@ -105,6 +109,38 @@ async function main() {
       description: 'Official MockVita 2 simulation featuring all 6 live problems: Cable Wrap, Ladder Problem, Uno Game, Zoobin, Path Finder, and Solve The Expression.',
       durationMinutes: 180,
       presetType: 'SEASON_14_MOCKVITA_2',
+      isPublished: true,
+    },
+    {
+      slug: 'codevita-season-13-round-2-set-a',
+      title: 'CodeVita Season 13 Round 2 — Set A (180 min)',
+      description: 'Verified Season 13 Round 2 simulation: Ascii Homes, Isha And Nisha, 2D Jenga, Wall Shooter, Rubiverse, and InterStellar.',
+      durationMinutes: 180,
+      presetType: 'SEASON_13_ROUND_2_A',
+      isPublished: true,
+    },
+    {
+      slug: 'codevita-season-13-round-2-set-b',
+      title: 'CodeVita Season 13 Round 2 — Set B (180 min)',
+      description: 'Verified Season 13 Round 2 simulation: Fun With Clock, Folded Area, Cubemid, Bubble Shooter, and Minimum Holes.',
+      durationMinutes: 180,
+      presetType: 'SEASON_13_ROUND_2_B',
+      isPublished: true,
+    },
+    {
+      slug: 'codevita-season-12-round-2',
+      title: 'CodeVita Season 12 Round 2 (180 min)',
+      description: 'Verified Season 12 Round 2 simulation: Cargo Shipping, Agilan\'s Project, Bands 3, Maximum Strength, Min Office Hours, and Chess Key.',
+      durationMinutes: 180,
+      presetType: 'SEASON_12_ROUND_2',
+      isPublished: true,
+    },
+    {
+      slug: 'codevita-round-2-qualifier',
+      title: 'CodeVita Round 2 Qualifier Simulation (180 min)',
+      description: 'Randomized 6-problem simulation (3 Medium, 3 Hard) drawn exclusively from the verified CodeVita Round 2 problem bank.',
+      durationMinutes: 180,
+      presetType: 'ROUND_2_QUALIFIER',
       isPublished: true,
     },
   ];

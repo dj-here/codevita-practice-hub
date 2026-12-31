@@ -28,6 +28,7 @@ export default function ProblemsListPage() {
   const [search, setSearch] = useState(searchParams.get('search') || '');
   const [difficulty, setDifficulty] = useState(searchParams.get('difficulty') || '');
   const [selectedTag, setSelectedTag] = useState(searchParams.get('topic') || '');
+  const [selectedRound, setSelectedRound] = useState(searchParams.get('round') || '');
   const [status, setStatus] = useState(searchParams.get('status') || '');
   const [sort, setSort] = useState(searchParams.get('sort') || 'id-asc');
   const [page, setPage] = useState(parseInt(searchParams.get('page') || '1'));
@@ -35,6 +36,10 @@ export default function ProblemsListPage() {
   const tags = [
     'CodeVita Season 14 MockVita 1',
     'CodeVita Season 14 MockVita 2',
+    'CodeVita Round 2',
+    'CodeVita Season 13 Round 2',
+    'CodeVita Season 12 Round 2',
+    'CodeVita Season 11 Round 2',
     'Number Theory & Primes',
     'Arrays & Two Pointers',
     'Strings & Parsing',
@@ -55,6 +60,7 @@ export default function ProblemsListPage() {
         if (search) query.set('search', search);
         if (difficulty) query.set('difficulty', difficulty);
         if (selectedTag) query.set('tag', selectedTag);
+        if (selectedRound) query.set('round', selectedRound);
         if (status) query.set('status', status);
         if (sort) query.set('sort', sort);
         query.set('page', page.toString());
@@ -75,7 +81,7 @@ export default function ProblemsListPage() {
     }
 
     loadProblems();
-  }, [search, difficulty, selectedTag, status, sort, page]);
+  }, [search, difficulty, selectedTag, selectedRound, status, sort, page]);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 w-full">
@@ -93,6 +99,42 @@ export default function ProblemsListPage() {
           <p className="text-xs sm:text-sm text-slate-400 mt-1">
             Solve authentic story-style algorithmic problems scored by multi-tier hidden test cases.
           </p>
+        </div>
+
+        {/* Round Track Selector */}
+        <div className="flex flex-wrap items-center gap-2">
+          {[
+            { id: '', label: 'All Rounds' },
+            { id: 'ROUND_1', label: 'Round 1 Practice (Pre-Qualifier & MockVita)' },
+            { id: 'ROUND_2', label: 'Round 2 Verified (Seasons 11–13)' },
+          ].map((r) => (
+            <button
+              key={r.id || 'ALL'}
+              onClick={() => {
+                setSelectedRound(r.id);
+                setPage(1);
+              }}
+              className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition border ${
+                selectedRound === r.id
+                  ? r.id === 'ROUND_2'
+                    ? 'bg-indigo-600 text-white border-indigo-500 shadow-sm shadow-indigo-500/30'
+                    : r.id === 'ROUND_1'
+                    ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm shadow-emerald-500/30'
+                    : 'bg-blue-600 text-white border-blue-500'
+                  : 'bg-slate-900 text-slate-300 border-slate-800 hover:bg-slate-800'
+              }`}
+            >
+              {r.label}
+            </button>
+          ))}
+          <Link
+            href="/round-2"
+            className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-indigo-600/20 hover:bg-indigo-600 text-indigo-300 hover:text-white border border-indigo-500/40 transition"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Round 2 Questions (21)</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
       </div>
 
@@ -251,6 +293,19 @@ export default function ProblemsListPage() {
                       >
                         {p.difficulty}
                       </span>
+                      {p.tags.includes('CodeVita Round 2') ? (
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded border bg-indigo-500/10 text-indigo-300 border-indigo-500/30">
+                          R2 • Verified
+                        </span>
+                      ) : p.tags.some((t: string) => t.includes('MockVita')) ? (
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded border bg-cyan-500/10 text-cyan-300 border-cyan-500/30">
+                          R1 • MockVita
+                        </span>
+                      ) : (
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded border bg-slate-800/80 text-slate-300 border-slate-700">
+                          Round 1
+                        </span>
+                      )}
                       {p.tags.map((t: string) => (
                         <span
                           key={t}

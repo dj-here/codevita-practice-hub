@@ -1,0 +1,64 @@
+{
+  "id": "cv248",
+  "slug": "cv248-min-office-hours",
+  "title": "Min Office Hours",
+  "difficulty": "MEDIUM",
+  "topics": [
+    "CodeVita Round 2",
+    "CodeVita Season 12 Round 2",
+    "Strings & Parsing",
+    "Simulation & Bit Manipulation"
+  ],
+  "timeLimitMs": 1000,
+  "memoryLimitKb": 262144,
+  "statement": "An organization logs employee swipe events (`enters` / `exits`) across work rooms (`room1`, `room2`, ...), `cafeteria*`, and `pantry*` on a single day (log lines may appear out of chronological order).\n\nActual work time counts **only** minutes spent inside work rooms (`room*`), ignoring cafeterias and pantries. However, employees sometimes tailgate, resulting in missing or mismatched room entries/exits (e.g., entering `room6` and exiting `room4`, or missing an entry/exit).\n\nVerify whether the manager's suspected employee genuinely spent the least work time among all employees:\n- `Cannot be determined`: if any employee has incomplete/mismatched room swipe logs (or suspect has no valid work log).\n- `Yes`: if all room logs are valid and the suspect's work time equals the minimum across all employees.\n- `No`: otherwise.",
+  "inputFormat": "Line 1: integer `N` (number of log entries).\nNext `N` lines: `<EmployeeID> <enters|exits> <location> <H:MMAM|PM>`.\nLast line: integer `SuspectID`.",
+  "outputFormat": "Print `Yes`, `No`, or `Cannot be determined`.",
+  "constraints": "5 < N < 200\n10 < EmployeeID < 1000",
+  "sampleCases": [
+    {
+      "input": "10\n101 enters cafeteria1 9:01AM\n101 exits cafeteria1 10:17AM\n154 enters room5 9:15AM\n153 exits room4 11:40AM\n153 enters pantry2 2:00PM\n101 enters room4 12:01PM\n154 exits room5 1:05PM\n153 exits pantry2 4:00PM\n153 enters room4 10:16AM\n101 exits room4 1:25PM\n153",
+      "expectedOutput": "Yes",
+      "explanation": "Both 101 and 153 worked 84 minutes, matching the minimum; suspect 153 is Yes."
+    },
+    {
+      "input": "10\n101 enters cafeteria1 9:01AM\n101 exits cafeteria1 10:17AM\n154 enters room5 9:15AM\n153 exits room4 11:20AM\n153 enters pantry2 2:00PM\n101 enters room6 12:01PM\n154 exits room5 1:05PM\n153 exits pantry2 4:00PM\n153 enters room4 10:16AM\n101 exits room4 1:49PM\n153",
+      "expectedOutput": "Cannot be determined",
+      "explanation": "Employee 101 entered room6 and exited room4 (tailgating), so work time cannot be determined."
+    }
+  ],
+  "hiddenCases": [
+    {
+      "input": "6\n11 enters room1 9:00AM\n11 exits room1 10:00AM\n12 enters room1 9:00AM\n12 exits room1 11:00AM\n13 enters cafeteria1 9:00AM\n13 exits cafeteria1 5:00PM\n13",
+      "expectedOutput": "Yes"
+    },
+    {
+      "input": "6\n11 enters room1 9:00AM\n11 exits room1 10:00AM\n12 enters room1 9:00AM\n12 exits room1 11:00AM\n13 enters room2 9:00AM\n13 exits room2 9:30AM\n12",
+      "expectedOutput": "No"
+    },
+    {
+      "input": "6\n11 enters room1 11:30AM\n11 exits room1 1:30PM\n12 enters room1 12:00PM\n12 exits room1 12:45PM\n13 enters room2 9:00AM\n13 exits room2 10:30AM\n12",
+      "expectedOutput": "Yes"
+    },
+    {
+      "input": "6\n11 enters room1 12:00AM\n11 exits room1 1:00AM\n12 enters room1 12:00PM\n12 exits room1 2:00PM\n13 enters room1 3:00PM\n13 exits room1 4:30PM\n11",
+      "expectedOutput": "Yes"
+    },
+    {
+      "input": "6\n11 exits room1 10:00AM\n11 enters room1 9:00AM\n12 enters room2 9:00AM\n12 exits room2 9:30AM\n12 enters pantry1 10:00AM\n12 exits pantry1 11:00AM\n12",
+      "expectedOutput": "Yes"
+    },
+    {
+      "input": "6\n11 enters room1 9:00AM\n12 enters room1 9:00AM\n12 exits room1 10:00AM\n13 enters room2 9:00AM\n13 exits room2 11:00AM\n11 enters pantry1 12:00PM\n12",
+      "expectedOutput": "Cannot be determined"
+    },
+    {
+      "input": "6\n20 enters room1 8:15AM\n20 exits room1 9:00AM\n21 enters room2 8:00AM\n21 exits room2 8:45AM\n22 enters room3 8:00AM\n22 exits room3 9:30AM\n20",
+      "expectedOutput": "Yes"
+    },
+    {
+      "input": "6\n20 enters room1 9:00AM\n20 exits room1 10:00AM\n21 enters room1 9:00AM\n21 exits room1 9:30AM\n22 enters room1 9:00AM\n22 exits room1 10:15AM\n99",
+      "expectedOutput": "Cannot be determined"
+    }
+  ]
+}

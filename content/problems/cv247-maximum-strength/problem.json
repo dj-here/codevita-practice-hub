@@ -1,0 +1,64 @@
+{
+  "id": "cv247",
+  "slug": "cv247-maximum-strength",
+  "title": "Maximum Strength",
+  "difficulty": "MEDIUM",
+  "topics": [
+    "CodeVita Round 2",
+    "CodeVita Season 12 Round 2",
+    "Graphs & Trees",
+    "Matrices & Grids"
+  ],
+  "timeLimitMs": 1000,
+  "memoryLimitKb": 262144,
+  "statement": "Hari and his opponent are navigating an `N x M` shark-infested ocean grid from start cell `'S'` to destination cell `'D'` moving 4-directionally.\n\nYou are given two `N x M` matrices:\n1. **Shark Strength Matrix:** Each cell holds shark strength (`0..200`), or `'S'` / `'D'` (strength `0`). Stepping into any cell consumes `1` unit of strength for swimming plus the shark's strength in that cell. Remaining strength must stay `>= 0`.\n2. **Time Matrix:** Each cell specifies the time cost incurred when stepping into that cell.\n\nFind the **minimum time** path to reach `'D'`, breaking ties by **maximizing remaining strength**. If no path preserves non-negative strength, print `Not Possible`.",
+  "inputFormat": "Line 1: `N M`.\nNext `N` lines: `M` space-separated tokens (integers, `'S'`, or `'D'`) for shark strength.\nNext `N` lines: `M` space-separated integers for travel time.\nLast line: integer `K`, initial strength.",
+  "outputFormat": "Print `<Time> <RemainingStrength>`, or `Not Possible`.",
+  "constraints": "3 <= N, M <= 100\n0 <= shark <= 200\n0 <= time <= 1000\n5 <= K <= 10000",
+  "sampleCases": [
+    {
+      "input": "3 4\n0 1 4 3\nS 1 1 2\n1 2 5 D\n10 6 5 9\n0 5 4 9\n2 3 7 8\n10",
+      "expectedOutput": "26 2",
+      "explanation": "Path (1,0)->(1,1)->(1,2)->(1,3)->(2,3) takes time 26 with 2 strength remaining."
+    },
+    {
+      "input": "3 4\n0 3 5 1\n2 S 4 D\n2 1 8 1\n5 10 2 12\n4 0 5 11\n2 7 7 8\n5",
+      "expectedOutput": "Not Possible",
+      "explanation": "Every path to D drops strength below 0."
+    }
+  ],
+  "hiddenCases": [
+    {
+      "input": "3 3\nS 0 0\n9 9 0\n9 9 D\n0 2 2\n5 5 2\n5 5 2\n10",
+      "expectedOutput": "8 6"
+    },
+    {
+      "input": "3 3\nS 0 0\n9 9 0\n9 9 D\n0 2 2\n5 5 2\n5 5 2\n3",
+      "expectedOutput": "Not Possible"
+    },
+    {
+      "input": "3 3\nS 2 1\n1 5 1\n1 1 D\n0 3 3\n3 1 3\n3 3 3\n10",
+      "expectedOutput": "12 3"
+    },
+    {
+      "input": "3 3\nS 1 1\n1 1 1\n1 1 D\n0 10 10\n1 10 10\n1 1 1\n10",
+      "expectedOutput": "4 3"
+    },
+    {
+      "input": "4 4\nS 1 1 1\n2 10 10 1\n2 10 10 1\n2 2 2 D\n0 4 4 4\n1 10 10 4\n1 10 10 4\n1 1 1 1\n12",
+      "expectedOutput": "21 1"
+    },
+    {
+      "input": "3 4\nS 0 0 0\n1 2 3 4\n0 0 0 D\n0 5 5 5\n1 1 1 1\n1 1 1 1\n8",
+      "expectedOutput": "5 2"
+    },
+    {
+      "input": "3 3\nD 1 1\n1 5 1\n1 1 S\n1 2 3\n4 5 6\n7 8 0\n7",
+      "expectedOutput": "12 0"
+    },
+    {
+      "input": "3 3\nS 5 5\n5 5 5\n5 5 D\n0 1 1\n1 1 1\n1 1 1\n10",
+      "expectedOutput": "Not Possible"
+    }
+  ]
+}

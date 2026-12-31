@@ -1,0 +1,64 @@
+{
+  "id": "cv239",
+  "slug": "cv239-fun-with-clock",
+  "title": "Fun With Clock",
+  "difficulty": "MEDIUM",
+  "topics": [
+    "CodeVita Round 2",
+    "CodeVita Season 13 Round 2",
+    "Greedy Algorithms",
+    "Simulation & Bit Manipulation"
+  ],
+  "timeLimitMs": 1000,
+  "memoryLimitKb": 262144,
+  "statement": "Deva is practicing clock angles on an ancient two-handed wall clock where the hour hand rests strictly on exact hour marks (`0, 30, 60, ..., 330` degrees) and does not sit between hours, while the minute hand can move to any integer degree.\n\nFor each sequential query angle `theta` (`0 <= theta <= 360`), you must configure the two hands so that an angle of `theta` (internal or external) separates them, starting from the position left by the previous query:\n- Both hands (if moved) must rotate in **opposite directions** and **must not cross each other**.\n- Clockwise movement costs `A` per degree; counterclockwise costs `B` per degree.\n- Hour hand costs `P` per degree for the first 90° (inclusive) and `Q` beyond 90°.\n- Minute hand costs `X` per degree for the first 90° (inclusive) and `Y` beyond 90°.\n- Total cost of moving a hand by `d` degrees is `(direction_rate) * (tier_cost(d))`.\n\nFind the sum of minimum costs across all `N` sequential queries.",
+  "inputFormat": "Line 1: initial time `hours:minutes`.\nLine 2: integer `N` (number of queries).\nLine 3: `A B` (clockwise and counterclockwise multipliers).\nLine 4: `P Q` (hour hand tier costs).\nLine 5: `X Y` (minute hand tier costs).\nNext `N` lines: integer query angle.",
+  "outputFormat": "A single integer representing the total minimum cost across all queries.",
+  "constraints": "0 <= Angle <= 360\n1 <= A, B, P, Q, X, Y <= 10\n1 <= N <= 20",
+  "sampleCases": [
+    {
+      "input": "2:35\n5\n10 12\n4 6\n5 1\n200\n160\n60\n130\n360",
+      "expectedOutput": "13960",
+      "explanation": "Sequential minimum costs are 500 + 0 + 4200 + 3380 + 5880 = 13960."
+    },
+    {
+      "input": "8:25\n2\n6 3\n1 2\n4 7\n68\n0",
+      "expectedOutput": "900",
+      "explanation": "528 + 372 = 900."
+    }
+  ],
+  "hiddenCases": [
+    {
+      "input": "12:00\n1\n1 2\n3 4\n5 6\n90",
+      "expectedOutput": "270"
+    },
+    {
+      "input": "3:15\n3\n2 5\n4 1\n3 6\n0\n180\n45",
+      "expectedOutput": "1905"
+    },
+    {
+      "input": "6:30\n2\n7 3\n2 8\n5 1\n360\n90",
+      "expectedOutput": "540"
+    },
+    {
+      "input": "1:05\n4\n9 4\n2 7\n3 6\n120\n240\n60\n0",
+      "expectedOutput": "2970"
+    },
+    {
+      "input": "11:55\n3\n1 10\n2 9\n3 8\n30\n330\n180",
+      "expectedOutput": "780"
+    },
+    {
+      "input": "4:20\n5\n5 2\n8 3\n4 9\n100\n200\n50\n10\n350",
+      "expectedOutput": "3500"
+    },
+    {
+      "input": "9:45\n2\n8 3\n6 2\n7 4\n0\n180",
+      "expectedOutput": "2160"
+    },
+    {
+      "input": "7:10\n4\n4 9\n1 5\n2 8\n15\n175\n285\n90",
+      "expectedOutput": "3600"
+    }
+  ]
+}

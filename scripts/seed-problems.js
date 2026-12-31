@@ -71,17 +71,13 @@ async function main() {
       },
     });
 
-    // 2. Clear old test cases and insert updated test cases
-    await prisma.testCase.deleteMany({
-      where: { problemId: problem.id },
-    });
-
-    const testCasesToCreate = [];
+    // 2. Reconcile test cases non-destructively (preserving SubmissionCaseResult references)
+    const desiredCases = [];
     let orderIndex = 1;
 
     // Sample cases
     for (const sc of data.sampleCases || []) {
-      testCasesToCreate.push({
+      desiredCases.push({
         problemId: problem.id,
         input: String(sc.input),
         expectedOutput: String(sc.expectedOutput),
@@ -93,7 +89,7 @@ async function main() {
 
     // Hidden cases
     for (const hc of data.hiddenCases || []) {
-      testCasesToCreate.push({
+      desiredCases.push({
         problemId: problem.id,
         input: String(hc.input),
         expectedOutput: String(hc.expectedOutput),
@@ -103,10 +99,62 @@ async function main() {
       });
     }
 
-    if (testCasesToCreate.length > 0) {
-      await prisma.testCase.createMany({
-        data: testCasesToCreate,
-      });
+    const existingCases = await prisma.testCase.findMany({
+      where: { problemId: problem.id },
+      orderBy: { orderIndex: 'asc' },
+      select: {
+        id: true,
+        input: true,
+        expectedOutput: true,
+        isSample: true,
+        explanation: true,
+        orderIndex: true,
+        _count: { select: { submissionCaseResults: true } },
+      },
+    });
+
+    const hasSameCases =
+      existingCases.length === desiredCases.length &&
+      existingCases.every(
+        (ec, idx) =>
+          ec.input === desiredCases[idx].input &&
+          ec.expectedOutput === desiredCases[idx].expectedOutput &&
+          ec.isSample === desiredCases[idx].isSample &&
+          (ec.explanation || null) === desiredCases[idx].explanation &&
+          ec.orderIndex === desiredCases[idx].orderIndex
+      );
+
+    if (!hasSameCases) {
+      const hasLinkedResults = existingCases.some((ec) => ec._count.submissionCaseResults > 0);
+      if (hasLinkedResults) {
+        const overlap = Math.min(existingCases.length, desiredCases.length);
+        for (let k = 0; k < overlap; k++) {
+          await prisma.testCase.update({
+            where: { id: existingCases[k].id },
+            data: {
+              input: desiredCases[k].input,
+              expectedOutput: desiredCases[k].expectedOutput,
+              isSample: desiredCases[k].isSample,
+              explanation: desiredCases[k].explanation,
+              orderIndex: desiredCases[k].orderIndex,
+            },
+          });
+        }
+        if (desiredCases.length > existingCases.length) {
+          await prisma.testCase.createMany({
+            data: desiredCases.slice(existingCases.length),
+          });
+        }
+      } else {
+        await prisma.testCase.deleteMany({
+          where: { problemId: problem.id },
+        });
+        if (desiredCases.length > 0) {
+          await prisma.testCase.createMany({
+            data: desiredCases,
+          });
+        }
+      }
     }
 
     // 3. Connect tags

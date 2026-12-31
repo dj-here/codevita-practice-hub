@@ -1,0 +1,64 @@
+{
+  "id": "cv233",
+  "slug": "cv233-ascii-homes",
+  "title": "Ascii Homes",
+  "difficulty": "MEDIUM",
+  "topics": [
+    "CodeVita Round 2",
+    "CodeVita Season 13 Round 2",
+    "Strings & Parsing",
+    "Matrices & Grids"
+  ],
+  "timeLimitMs": 1000,
+  "memoryLimitKb": 262144,
+  "statement": "You are required to develop a program that generates and displays several ASCII art houses with different sizes and orientations, ensuring they are aligned neatly side by side along a common base level.\n\nEach house is represented using ASCII characters `/`, `\\`, `@`, `&`, and `#`:\n- Roof: formed by slashes (`/` on the left slope, `\\` on the right slope) of height `length / 2`.\n- Walls: `@` on the left wall and `&` on the right wall, spanning `height - 1` rows between the base and roof.\n- Base: `#` across the full `length`.\n\nA standard `2x4` (`H`) house and `4x6` (`H`) house look like:\n```\n2x4H:        4x6H:\n/\\            /\\\n@&           /  \\\n@&           @  &\n@&           @  &\n##           @  &\n             @  &\n             @  &\n             ####\n```\nEach specification has the form `<length>x<height><direction>`, where:\n- `length` -> even width of the house\n- `height` -> wall + base height\n- `direction` -> orientation (`H`, `U`, `D`, `L`, or `R`):\n  - `H`: upright, no tilting\n  - `U` / `D`: vertically inverted (flipped upside down with `/` and `\\` swapped)\n  - `L` / `R`: mirror reflection swapping left/right wall markers (`@` and `&`)\n\nAll houses are bottom-aligned along a common baseline and placed seamlessly side by side with no extra gaps between adjacent house bounding boxes.",
+  "inputFormat": "A single line containing one or more space-separated house specifications in the format `<length>x<height><direction>`.",
+  "outputFormat": "Print the resulting multi-line ASCII art houses next to each other (without trailing spaces on lines).",
+  "constraints": "1 <= number of houses <= 100\n2 <= length, height <= 100 (length is even)\ndirection in {U, D, L, R, H}",
+  "sampleCases": [
+    {
+      "input": "6x3U 4x2U 8x4L 2x2H",
+      "expectedOutput": "             /\\\n            /  \\\n######     /    \\\n@    &    /      \\\n@    &####&      @\n\\    /@  &&      @/\\\n \\  / \\  /&      @@&\n  \\/   \\/ ##########",
+      "explanation": "6x3U and 4x2U are inverted vertically; 8x4L is upright with swapped wall symbols; 2x2H is upright. All four share the bottom baseline."
+    },
+    {
+      "input": "4x6R 12x8H 2x6D",
+      "expectedOutput": "         /\\\n        /  \\\n       /    \\\n      /      \\\n     /        \\\n    /          \\\n /\\ @          &\n/  \\@          &##\n&  @@          &@&\n&  @@          &@&\n&  @@          &@&\n&  @@          &@&\n&  @@          &@&\n################\\/",
+      "explanation": "4x6R (height 8) has swapped wall symbols; 12x8H (height 14) is upright; 2x6D (height 7) is flipped upside down."
+    }
+  ],
+  "hiddenCases": [
+    {
+      "input": "2x2H",
+      "expectedOutput": "/\\\n@&\n##"
+    },
+    {
+      "input": "2x4H 4x4H",
+      "expectedOutput": "   /\\\n/\\/  \\\n@&@  &\n@&@  &\n@&@  &\n######"
+    },
+    {
+      "input": "4x2D 4x2U",
+      "expectedOutput": "########\n@  &@  &\n\\  /\\  /\n \\/  \\/"
+    },
+    {
+      "input": "6x4L 6x4R",
+      "expectedOutput": "  /\\    /\\\n /  \\  /  \\\n/    \\/    \\\n&    @&    @\n&    @&    @\n&    @&    @\n############"
+    },
+    {
+      "input": "2x2H 2x2D 2x2L 2x2R 2x2U",
+      "expectedOutput": "/\\##/\\/\\##\n@&@&&@&@@&\n##\\/####\\/"
+    },
+    {
+      "input": "8x3H 4x5U 6x2R",
+      "expectedOutput": "   /\\   ####\n  /  \\  @  &\n /    \\ @  &  /\\\n/      \\@  & /  \\\n@      &@  &/    \\\n@      &\\  /&    @\n######## \\/ ######"
+    },
+    {
+      "input": "10x4L 2x8H 4x3D",
+      "expectedOutput": "    /\\    /\\\n   /  \\   @&\n  /    \\  @&\n /      \\ @&\n/        \\@&####\n&        @@&@  &\n&        @@&@  &\n&        @@&\\  /\n############ \\/"
+    },
+    {
+      "input": "4x4H 4x4D 6x3L 8x2U 2x5R",
+      "expectedOutput": " /\\ ####  /\\  ########/\\\n/  \\@  & /  \\ @      &&@\n@  &@  &/    \\\\      /&@\n@  &@  &&    @ \\    / &@\n@  &\\  /&    @  \\  /  &@\n#### \\/ ######   \\/   ##"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "cv236",
+  "slug": "cv236-wall-shooter",
+  "title": "Wall Shooter",
+  "difficulty": "HARD",
+  "topics": [
+    "CodeVita Round 2",
+    "CodeVita Season 13 Round 2",
+    "Binary Search & Sorting",
+    "Graphs & Trees",
+    "Simulation & Bit Manipulation"
+  ],
+  "timeLimitMs": 1000,
+  "memoryLimitKb": 262144,
+  "statement": "In WallShooter, you control a horizontal paddle of even length `N` at the bottom of the rectangular screen bounded by `(x1, y1)` and `(x2, y2)`. A ball launches from the middle point of the paddle `(x, y)` at a 45-degree angle upward-left (`dx = -1, dy = +1`).\n\n- Each bounce off the top, left, or right wall increments your bounce count by 1 (hitting a top corner rebounds off both walls for 2 bounces).\n- When the ball returns to `y1`, your paddle must overlap `ball_x` (`[center - N/2, center + N/2]`) to reflect it upward (paddle bounces do not add to the bounce score). Hitting the left edge (`center - N/2`) forces `dx = -1`; hitting the right edge (`center + N/2`) forces `dx = +1`; otherwise `dx` is preserved.\n\nGiven target bounce count `K`, find the minimized maximum single-turn distance the paddle ever needs to move between catches to achieve at least `K` bounces without dropping the ball.",
+  "inputFormat": "Line 1: integer `K`, target bounces.\nLine 2: two space-separated integers `x y`, initial middle point of the paddle.\nLine 3: even integer `N`, length of the paddle.\nLine 4: four space-separated integers `x1 y1 x2 y2` defining bottom-left and top-right screen corners.",
+  "outputFormat": "Single integer denoting the minimized maximum paddle travel distance per catch.",
+  "constraints": "2 <= K <= 20\n2 <= N <= 8 (even)\n0 <= x1, y1, x2, y2 <= 25",
+  "sampleCases": [
+    {
+      "input": "2\n2 0\n2\n0 0 6 5",
+      "expectedOutput": "0",
+      "explanation": "The ball completes 2 bounces before needing any paddle shift."
+    },
+    {
+      "input": "5\n2 0\n2\n0 0 6 5",
+      "expectedOutput": "1",
+      "explanation": "Shifting the paddle by at most 1 unit catches the ball to reach 5 bounces."
+    },
+    {
+      "input": "3\n3 1\n2\n1 1 9 6",
+      "expectedOutput": "5",
+      "explanation": "Corner hit sends the ball back along its path, requiring a 5-unit paddle move."
+    }
+  ],
+  "hiddenCases": [
+    {
+      "input": "2\n3 0\n2\n0 0 6 6",
+      "expectedOutput": "0"
+    },
+    {
+      "input": "4\n4 0\n4\n0 0 8 6",
+      "expectedOutput": "2"
+    },
+    {
+      "input": "6\n3 0\n2\n0 0 10 5",
+      "expectedOutput": "3"
+    },
+    {
+      "input": "8\n5 1\n4\n1 1 11 7",
+      "expectedOutput": "4"
+    },
+    {
+      "input": "10\n4 0\n2\n0 0 8 5",
+      "expectedOutput": "3"
+    },
+    {
+      "input": "12\n6 2\n4\n2 2 12 8",
+      "expectedOutput": "4"
+    },
+    {
+      "input": "15\n5 0\n6\n0 0 12 6",
+      "expectedOutput": "0"
+    },
+    {
+      "input": "20\n7 0\n4\n0 0 14 7",
+      "expectedOutput": "0"
+    }
+  ]
+}

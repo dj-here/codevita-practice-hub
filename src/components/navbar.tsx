@@ -16,6 +16,7 @@ import {
   Menu,
   X,
   Flame,
+  Sparkles,
 } from 'lucide-react';
 
 export default function Navbar() {
@@ -25,6 +26,7 @@ export default function Navbar() {
 
   const navLinks = [
     { href: '/problems', label: 'Problems', icon: Terminal },
+    { href: '/round-2', label: 'Round 2', icon: Sparkles, badge: '21' },
     { href: '/contest', label: 'Mock Contests', icon: Trophy },
     { href: '/interview', label: 'Mock Interview', icon: BrainCircuit },
     { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -72,6 +74,11 @@ export default function Navbar() {
                 >
                   <Icon className="w-4 h-4" />
                   <span>{link.label}</span>
+                  {'badge' in link && link.badge && (
+                    <span className="ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/25 text-indigo-300 border border-indigo-400/30">
+                      {link.badge}
+                    </span>
+                  )}
                 </Link>
               );
             })}
@@ -178,6 +185,11 @@ export default function Navbar() {
               >
                 <Icon className="w-4 h-4" />
                 <span>{link.label}</span>
+                {'badge' in link && link.badge && (
+                  <span className="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/25 text-indigo-300 border border-indigo-400/30">
+                    {link.badge}
+                  </span>
+                )}
               </Link>
             );
           })}

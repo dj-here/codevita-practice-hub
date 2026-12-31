@@ -1,0 +1,64 @@
+{
+  "id": "cv238",
+  "slug": "cv238-interstellar",
+  "title": "InterStellar",
+  "difficulty": "MEDIUM",
+  "topics": [
+    "CodeVita Round 2",
+    "CodeVita Season 13 Round 2",
+    "Graphs & Trees",
+    "Simulation & Bit Manipulation"
+  ],
+  "timeLimitMs": 1000,
+  "memoryLimitKb": 262144,
+  "statement": "In a distant galaxy, planets orbit around one another in square orbits on a 2D grid. Each secondary planet orbits its primary planet in a square path of given radius `R` (counting both the primary center and secondary cell, so Chebyshev distance is `R - 1` and perimeter is `8 * (R - 1)`).\n\nAt `T = 0`, every secondary planet starts horizontally to the right of its primary planet (`(+ (R-1), 0)` relative to the primary). At each unit of time, each secondary planet steps 1 cell clockwise along its square orbit (`down -> left -> up -> right`, relative to its primary).\n\nYour spaceship starts at the position of the source planet at `T = 0` and can move 1 cell per unit time in the 4 cardinal directions (or stay in place). Find the earliest time `T` (`0 <= T <= 50`) when your spaceship can occupy the same cell as the destination planet.",
+  "inputFormat": "First line: integer `N` (number of orbiting pairs).\nNext `N` lines: `<Secondary> <Primary> <Radius>`.\nLast line: `<Source> <Destination>`.",
+  "outputFormat": "Single integer representing the earliest time required to reach the destination planet.",
+  "constraints": "0 <= Earliest time Required <= 50\n2 <= Total planets <= 20",
+  "sampleCases": [
+    {
+      "input": "2\nB A 3\nC A 5\nB C",
+      "expectedOutput": "5",
+      "explanation": "Wait at B until T=2 when B and C align smoothly with a 3-step transfer arriving at C at T=5."
+    },
+    {
+      "input": "2\nB A 5\nC B 3\nA C",
+      "expectedOutput": "6",
+      "explanation": "C orbits B which orbits A; moving upward 5 steps from A reaches C at T=6."
+    }
+  ],
+  "hiddenCases": [
+    {
+      "input": "1\nB A 3\nA B",
+      "expectedOutput": "3"
+    },
+    {
+      "input": "1\nB A 3\nA A",
+      "expectedOutput": "0"
+    },
+    {
+      "input": "2\nB A 2\nC A 4\nB C",
+      "expectedOutput": "4"
+    },
+    {
+      "input": "2\nB A 4\nC B 2\nC A",
+      "expectedOutput": "4"
+    },
+    {
+      "input": "3\nB A 4\nC A 6\nD B 2\nD C",
+      "expectedOutput": "6"
+    },
+    {
+      "input": "3\nB A 3\nC B 3\nD C 2\nA D",
+      "expectedOutput": "7"
+    },
+    {
+      "input": "4\nB A 5\nC A 3\nD B 2\nE C 2\nD E",
+      "expectedOutput": "7"
+    },
+    {
+      "input": "3\nB A 6\nC A 2\nD A 4\nC B",
+      "expectedOutput": "7"
+    }
+  ]
+}

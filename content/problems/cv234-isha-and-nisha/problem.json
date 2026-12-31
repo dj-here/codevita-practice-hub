@@ -1,0 +1,69 @@
+{
+  "id": "cv234",
+  "slug": "cv234-isha-and-nisha",
+  "title": "Isha And Nisha",
+  "difficulty": "HARD",
+  "topics": [
+    "CodeVita Round 2",
+    "CodeVita Season 13 Round 2",
+    "Recursion & Backtracking",
+    "Matrices & Grids"
+  ],
+  "timeLimitMs": 1000,
+  "memoryLimitKb": 262144,
+  "statement": "Isha joined a custom online IQ challenge with a prize of ₹1 lakh. Unsure about solving it alone, she sought help from her twin sister Nisha.\n\nIn this challenge, the participant is presented with an `N x M` letter grid containing both uppercase and lowercase alphabets. A path has been formed through the grid to create a specific word. At each time unit `T`, the individual can step into one of the four orthogonally adjacent cells — from `(r, c)` at time `T`, the next position at `T + 1` can be `(r-1, c)`, `(r+1, c)`, `(r, c-1)`, or `(r, c+1)` (1-indexed).\n\nThe individual must not revisit any cell during the traversal.\n\nYou are given `I` clues. Each clue specifies that at a particular time `T` (`1`-indexed character position in the word), the individual is **not** inside the subgrid `(x1, y1)` to `(x2, y2)`. However, some clues may be faulty.\n\n- If the word cannot be traced anywhere in the grid even ignoring all clues, print `Impossible`.\n- If there exists a valid path forming the word with 0 clue violations, print `All clues are correct`.\n- Otherwise, print the minimum number of faulty clues over all valid paths forming the word.",
+  "inputFormat": "First line: two integers `N` and `M`.\nNext `N` lines: `M` space-separated alphabet characters representing the grid.\nNext line: integer `I`, the number of clues.\nNext `2 * I` lines: for each clue, line 1 has integer `T`, and line 2 has four space-separated integers `x1 y1 x2 y2` (1-indexed).\nLast line: the target word.",
+  "outputFormat": "Print `All clues are correct`, the minimum integer count of faulty clues, or `Impossible`.",
+  "constraints": "1 <= N, M <= 25\n1 <= T <= 25\n0 < length of word <= 30\n1-indexed coordinates.",
+  "sampleCases": [
+    {
+      "input": "4 4\nt C s C\nO d e V\ni T a b\ne g a N\n8\n1\n1 1 1 4\n1\n1 1 4 1\n1\n2 1 4 4\n1\n2 4 4 4\n2\n1 1 4 3\n3\n1 1 4 3\n3\n3 1 4 4\n4\n1 1 4 3\nsCVb",
+      "expectedOutput": "1",
+      "explanation": "Path (1,3)->(1,4)->(2,4)->(3,4) forms 'sCVb' violating only the first clue at T=1."
+    },
+    {
+      "input": "3 3\nv a i\ns h n\na v i\n2\n1\n1 1 2 2\n3\n1 2 2 3\nnivas",
+      "expectedOutput": "All clues are correct",
+      "explanation": "Word 'nivas' can be formed without contradicting either clue."
+    },
+    {
+      "input": "3 3\na d j\na c e\nn c y\n1\n1\n1 1 2 2\njecy",
+      "expectedOutput": "Impossible",
+      "explanation": "The word 'jecy' cannot be formed orthogonally in the grid."
+    }
+  ],
+  "hiddenCases": [
+    {
+      "input": "2 2\na b\nd c\n0\nabcd",
+      "expectedOutput": "All clues are correct"
+    },
+    {
+      "input": "2 2\na b\nd c\n1\n1\n1 1 1 1\nabcd",
+      "expectedOutput": "1"
+    },
+    {
+      "input": "2 2\na b\nd c\n2\n1\n1 1 2 2\n4\n1 1 2 2\nabcd",
+      "expectedOutput": "2"
+    },
+    {
+      "input": "3 3\nA a B\nb C c\nD d E\n2\n1\n1 1 1 1\n2\n2 1 3 3\nAaCcE",
+      "expectedOutput": "1"
+    },
+    {
+      "input": "3 3\na b a\nb c b\na b a\n2\n1\n1 1 1 1\n1\n3 3 3 3\nabc",
+      "expectedOutput": "All clues are correct"
+    },
+    {
+      "input": "3 4\nx y z w\np q r s\nm n o t\n3\n1\n1 1 3 4\n2\n1 1 3 4\n3\n1 1 3 4\nxqno",
+      "expectedOutput": "Impossible"
+    },
+    {
+      "input": "1 4\na b c d\n1\n2\n1 1 1 2\nabcd",
+      "expectedOutput": "1"
+    },
+    {
+      "input": "2 3\na b c\nd e f\n1\n1\n1 1 2 3\nz",
+      "expectedOutput": "Impossible"
+    }
+  ]
+}

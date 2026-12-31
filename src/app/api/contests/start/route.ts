@@ -7,9 +7,20 @@ import { z } from 'zod';
 export const dynamic = 'force-dynamic';
 
 const startContestSchema = z.object({
-  presetType: z.enum(['STANDARD_90', 'STANDARD_180', 'SEASON_14_MOCKVITA_1', 'SEASON_14_MOCKVITA_2', 'CUSTOM']),
+  presetType: z.enum([
+    'STANDARD_90',
+    'STANDARD_180',
+    'SEASON_14_MOCKVITA_1',
+    'SEASON_14_MOCKVITA_2',
+    'SEASON_13_ROUND_2_A',
+    'SEASON_13_ROUND_2_B',
+    'SEASON_12_ROUND_2',
+    'ROUND_2_QUALIFIER',
+    'CUSTOM',
+  ]),
   durationMinutes: z.number().int().min(15).max(300).optional(),
   problemCount: z.number().int().min(1).max(10).optional(),
+  roundPool: z.enum(['ALL', 'ROUND_1', 'ROUND_2']).optional(),
   difficultyMix: z
     .object({
       EASY: z.number().int().min(0).default(1),
@@ -50,14 +61,17 @@ export async function POST(req: Request) {
     let durationMinutes = 90;
     let contestTitle = 'MockVita Sprint Contest';
     let difficultyMix = { EASY: 1, MEDIUM: 1, HARD: 1 };
+    let poolFilter: any = {
+      problemTags: { none: { tag: { name: 'CodeVita Round 2' } } },
+    };
 
     if (presetType === 'STANDARD_90') {
       durationMinutes = 90;
-      contestTitle = 'MockVita 90-Min Sprint';
+      contestTitle = 'MockVita 90-Min Sprint (Round 1)';
       difficultyMix = { EASY: 1, MEDIUM: 1, HARD: 1 };
     } else if (presetType === 'STANDARD_180') {
       durationMinutes = 180;
-      contestTitle = 'TCS CodeVita Pre-Qualifier Simulation';
+      contestTitle = 'TCS CodeVita Round 1 Pre-Qualifier Simulation';
       difficultyMix = { EASY: 2, MEDIUM: 3, HARD: 1 };
     } else if (presetType === 'SEASON_14_MOCKVITA_1') {
       durationMinutes = 180;
@@ -65,46 +79,90 @@ export async function POST(req: Request) {
     } else if (presetType === 'SEASON_14_MOCKVITA_2') {
       durationMinutes = 180;
       contestTitle = 'CodeVita Season 14 MockVita 2';
+    } else if (presetType === 'SEASON_13_ROUND_2_A') {
+      durationMinutes = 180;
+      contestTitle = 'CodeVita Season 13 Round 2 (Set A)';
+    } else if (presetType === 'SEASON_13_ROUND_2_B') {
+      durationMinutes = 180;
+      contestTitle = 'CodeVita Season 13 Round 2 (Set B)';
+    } else if (presetType === 'SEASON_12_ROUND_2') {
+      durationMinutes = 180;
+      contestTitle = 'CodeVita Season 12 Round 2';
+    } else if (presetType === 'ROUND_2_QUALIFIER') {
+      durationMinutes = 180;
+      contestTitle = 'CodeVita Round 2 Qualifier Simulation';
+      difficultyMix = { EASY: 0, MEDIUM: 3, HARD: 3 };
+      poolFilter = {
+        problemTags: { some: { tag: { name: 'CodeVita Round 2' } } },
+      };
     } else if (presetType === 'CUSTOM') {
       durationMinutes = parseResult.data.durationMinutes || 90;
       difficultyMix = parseResult.data.difficultyMix || { EASY: 1, MEDIUM: 1, HARD: 1 };
-      contestTitle = `Custom Mock Contest (${durationMinutes}m)`;
+      const rp = parseResult.data.roundPool || 'ALL';
+      if (rp === 'ROUND_2') {
+        poolFilter = { problemTags: { some: { tag: { name: 'CodeVita Round 2' } } } };
+        contestTitle = `Custom Round 2 Contest (${durationMinutes}m)`;
+      } else if (rp === 'ROUND_1') {
+        poolFilter = { problemTags: { none: { tag: { name: 'CodeVita Round 2' } } } };
+        contestTitle = `Custom Round 1 Contest (${durationMinutes}m)`;
+      } else {
+        poolFilter = {};
+        contestTitle = `Custom Mock Contest (${durationMinutes}m)`;
+      }
     }
 
     let selectedProblemIds: string[] = [];
 
-    if (presetType === 'SEASON_14_MOCKVITA_1') {
-      const mockSlugs = [
+    const FIXED_PRESET_SLUGS: Record<string, string[]> = {
+      SEASON_14_MOCKVITA_1: [
         'cv227-tom-and-jerry',
         'cv228-grid-value',
         'cv229-create-target-array',
         'cv230-towers',
         'cv231-surajkund-mela-rides',
         'cv232-lucky-group',
-      ];
-      const mockProblems = await prisma.problem.findMany({
-        where: { slug: { in: mockSlugs } },
-        select: { id: true, slug: true },
-      });
-      const slugMap = new Map(mockProblems.map((p) => [p.slug, p.id]));
-      selectedProblemIds = mockSlugs
-        .map((slug) => slugMap.get(slug))
-        .filter((id): id is string => Boolean(id));
-    } else if (presetType === 'SEASON_14_MOCKVITA_2') {
-      const mockSlugs = [
+      ],
+      SEASON_14_MOCKVITA_2: [
         'cv221-cable-wrap',
         'cv222-ladder-problem',
         'cv223-uno-game',
         'cv224-zoobin',
         'cv225-path-finder',
         'cv226-solve-the-expression',
-      ];
-      const mockProblems = await prisma.problem.findMany({
-        where: { slug: { in: mockSlugs } },
+      ],
+      SEASON_13_ROUND_2_A: [
+        'cv233-ascii-homes',
+        'cv234-isha-and-nisha',
+        'cv235-2d-jenga',
+        'cv236-wall-shooter',
+        'cv237-rubiverse',
+        'cv238-interstellar',
+      ],
+      SEASON_13_ROUND_2_B: [
+        'cv239-fun-with-clock',
+        'cv240-folded-area',
+        'cv241-cubemid',
+        'cv242-bubble-shooter',
+        'cv243-minimum-holes',
+      ],
+      SEASON_12_ROUND_2: [
+        'cv244-cargo-shipping',
+        'cv245-agilans-project',
+        'cv246-bands-3',
+        'cv247-maximum-strength',
+        'cv248-min-office-hours',
+        'cv249-chess-key',
+      ],
+    };
+
+    if (FIXED_PRESET_SLUGS[presetType]) {
+      const fixedSlugs = FIXED_PRESET_SLUGS[presetType];
+      const fixedProblems = await prisma.problem.findMany({
+        where: { slug: { in: fixedSlugs } },
         select: { id: true, slug: true },
       });
-      const slugMap = new Map(mockProblems.map((p) => [p.slug, p.id]));
-      selectedProblemIds = mockSlugs
+      const slugMap = new Map(fixedProblems.map((p) => [p.slug, p.id]));
+      selectedProblemIds = fixedSlugs
         .map((slug) => slugMap.get(slug))
         .filter((id): id is string => Boolean(id));
     } else {
@@ -124,6 +182,7 @@ export async function POST(req: Request) {
           where: {
             difficulty: diff,
             isPublished: true,
+            ...poolFilter,
             id: { notIn: Array.from(solvedIds).concat(selectedProblemIds) },
           },
           select: { id: true },
@@ -138,6 +197,7 @@ export async function POST(req: Request) {
             where: {
               difficulty: diff,
               isPublished: true,
+              ...poolFilter,
               id: { notIn: selectedProblemIds.concat(chosen.map((c) => c.id)) },
             },
             select: { id: true },

@@ -82,7 +82,7 @@ export default function DashboardPage() {
   const overview = dashboardData?.overview || {
     totalSolved: 0,
     totalAttempted: 0,
-    totalProblems: 220,
+    totalProblems: 253,
     accuracy: 0,
     streak: 0,
   };

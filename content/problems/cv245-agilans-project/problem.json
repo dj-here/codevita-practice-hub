@@ -1,0 +1,63 @@
+{
+  "id": "cv245",
+  "slug": "cv245-agilans-project",
+  "title": "Agilan's Project",
+  "difficulty": "MEDIUM",
+  "topics": [
+    "CodeVita Round 2",
+    "CodeVita Season 12 Round 2",
+    "Simulation & Bit Manipulation"
+  ],
+  "timeLimitMs": 1000,
+  "memoryLimitKb": 262144,
+  "statement": "Agilan starts at `(ax, ay)` facing **North** and follows `N` driving instructions (`left`, `right`, `straight`, `back`, each paired with a distance `d`). Due to traffic, Agilan made **at most one** wrong turn (executed a different turn type while still driving the exact distance `d` of that step), missing Rabin's residence `(rx, ry)`.\n\nStandard 90-degree compass turns apply (`left`: N->W->S->E->N; `right`: N->E->S->W->N; `straight`: keep heading; `back`: U-turn).\n\nIdentify if correcting exactly one turn allows Agilan to arrive at `(rx, ry)`.",
+  "inputFormat": "Line 1: integer `N`.\nNext `N` lines: `<turn> <distance>`.\nSecond-last line: `ax ay` (Agilan's start).\nLast line: `rx ry` (Rabin's destination).",
+  "outputFormat": "Print `No` if impossible by changing one turn; otherwise print `Yes`, then `<wrong_turn> <dist>`, then `<correct_turn> <dist>`.",
+  "constraints": "3 <= N <= 104\n1 <= distance <= 50",
+  "sampleCases": [
+    {
+      "input": "5\nright 5\nleft 3\nleft 3\nright 1\nright 2\n0 0\n0 2",
+      "expectedOutput": "Yes\nright 1\nleft 1",
+      "explanation": "Changing the 4th instruction from 'right 1' to 'left 1' reaches (0, 2)."
+    },
+    {
+      "input": "8\nstraight 5\nright 2\nright 7\nright 5\nstraight 1\nleft 2\nleft 3\nright 4\n0 0\n12 14",
+      "expectedOutput": "No",
+      "explanation": "No single turn replacement lands on (12, 14)."
+    }
+  ],
+  "hiddenCases": [
+    {
+      "input": "3\nstraight 5\nright 3\nleft 2\n0 0\n-3 7",
+      "expectedOutput": "No"
+    },
+    {
+      "input": "3\nright 4\nleft 2\nleft 4\n1 1\n1 7",
+      "expectedOutput": "No"
+    },
+    {
+      "input": "4\nleft 2\nright 3\nback 2\nstraight 1\n0 0\n5 5",
+      "expectedOutput": "No"
+    },
+    {
+      "input": "4\nstraight 2\nright 3\nright 2\nright 3\n0 0\n0 0",
+      "expectedOutput": "Yes\nstraight 2\nleft 2"
+    },
+    {
+      "input": "4\nstraight 2\nright 3\nleft 2\nright 3\n0 0\n6 0",
+      "expectedOutput": "No"
+    },
+    {
+      "input": "5\nright 2\nleft 4\nright 2\nleft 4\nstraight 1\n2 3\n6 12",
+      "expectedOutput": "No"
+    },
+    {
+      "input": "3\nback 5\nleft 2\nright 3\n0 0\n0 8",
+      "expectedOutput": "No"
+    },
+    {
+      "input": "4\nleft 3\nleft 3\nleft 3\nleft 3\n10 10\n4 10",
+      "expectedOutput": "Yes\nleft 3\nright 3"
+    }
+  ]
+}

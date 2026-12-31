@@ -1,0 +1,65 @@
+{
+  "id": "cv235",
+  "slug": "cv235-2d-jenga",
+  "title": "2D Jenga",
+  "difficulty": "HARD",
+  "topics": [
+    "CodeVita Round 2",
+    "CodeVita Season 13 Round 2",
+    "Matrices & Grids",
+    "Graphs & Trees",
+    "Simulation & Bit Manipulation"
+  ],
+  "timeLimitMs": 1000,
+  "memoryLimitKb": 262144,
+  "statement": "Welcome to the Virtual 2D Floating Jenga Challenge. Blocks are arranged in a floating 2D matrix of size `N x M`, where `0` denotes empty space and each piece is represented by a unique positive integer (some pieces span multiple adjacent cells).\n\nYou may extract pieces from any of the four sides: `down`, `up`, `left`, or `right`. The cost of removing a piece is equal to its integer ID. Any blocking pieces along the extraction side of the target piece (and pieces pushed in that direction) must be removed.\n\nAdditionally, a piece remains stationary only if supported by at least one cell directly below it (or rests on the bottom floor row). After extraction, unsupported pieces fall due to gravity and must also be removed if they obstruct the extraction.\n\nFind the extraction side that incurs the minimum total cost to remove the designated target piece (the target piece itself is not included in the blocking removal cost).",
+  "inputFormat": "First line: two integers `N` and `M`.\nNext `N` lines: `M` space-separated integers representing the Jenga grid (`0` for empty space).\nLast line: integer target piece ID.",
+  "outputFormat": "Print `<Cost> via <Side>` where `<Side>` is one of `{down, up, left, right}`.",
+  "constraints": "1 <= N, M <= 50\n1 <= piece ID <= 500\nOnly one side produces the minimum cost.",
+  "sampleCases": [
+    {
+      "input": "6 5\n18 18 19 13 13\n15 12 23 13 13\n15 12 14 8 10\n5 11 11 8 9\n5 6 6 7 7\n1 1 2 3 4\n14",
+      "expectedOutput": "20 via down",
+      "explanation": "Extracting 14 downward removes {11, 6, 1, 2} for total cost 20, vs 40 (right), 45 (left), and 42 (up)."
+    },
+    {
+      "input": "6 7\n9 9 1 1 1 1 1\n7 9 1 2 3 1 1\n7 9 1 4 4 1 1\n5 5 1 1 1 1 8\n11 6 6 6 6 1 8\n11 0 0 0 0 1 10\n1",
+      "expectedOutput": "9 via up",
+      "explanation": "Removing piece 1 from the top requires clearing enclosed pieces {4, 2, 3} for cost 9."
+    }
+  ],
+  "hiddenCases": [
+    {
+      "input": "3 3\n1 2 3\n4 5 6\n7 8 9\n5",
+      "expectedOutput": "2 via up"
+    },
+    {
+      "input": "4 4\n10 10 10 10\n10 5 5 10\n10 2 3 10\n10 10 10 10\n5",
+      "expectedOutput": "15 via down"
+    },
+    {
+      "input": "4 3\n1 1 1\n2 3 4\n5 6 7\n8 9 10\n3",
+      "expectedOutput": "1 via up"
+    },
+    {
+      "input": "3 4\n0 20 20 0\n1 2 3 4\n5 6 7 8\n2",
+      "expectedOutput": "1 via left"
+    },
+    {
+      "input": "5 4\n1 2 3 4\n1 5 5 4\n6 5 5 7\n6 8 9 7\n10 11 12 13\n5",
+      "expectedOutput": "5 via up"
+    },
+    {
+      "input": "3 3\n0 10 0\n0 5 0\n0 1 0\n5",
+      "expectedOutput": "0 via left"
+    },
+    {
+      "input": "4 5\n1 1 2 3 3\n1 4 2 5 3\n6 4 7 5 8\n6 9 7 10 8\n2",
+      "expectedOutput": "0 via up"
+    },
+    {
+      "input": "2 3\n5 10 15\n20 25 30\n10",
+      "expectedOutput": "0 via up"
+    }
+  ]
+}

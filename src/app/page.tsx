@@ -45,8 +45,8 @@ export default function HomePage() {
 
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
             The all-in-one preparation arena designed for college engineering students:
-            220+ original CodeVita-style algorithmic problems, multi-language sandbox execution,
-            server-timed MockVita simulations, and AI technical & HR mock interviews.
+            232 Round 1 practice &amp; 21 verified CodeVita Round 2 problems, multi-language sandbox execution,
+            server-timed MockVita &amp; Round 2 simulations, and AI technical & HR mock interviews.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
@@ -55,6 +55,13 @@ export default function HomePage() {
               className="flex items-center space-x-2 px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition shadow-lg shadow-blue-500/25"
             >
               <span>Explore Problem Bank</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/round-2"
+              className="flex items-center space-x-2 px-6 py-3 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-indigo-300 font-semibold text-sm transition"
+            >
+              <span>Round 2 Hub &amp; Updates</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
@@ -76,8 +83,8 @@ export default function HomePage() {
           {/* Quick Metrics Bar */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-10">
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80">
-              <div className="text-2xl font-bold text-white">220+</div>
-              <div className="text-xs text-slate-400 mt-0.5">Original Problems</div>
+              <div className="text-2xl font-bold text-white">253</div>
+              <div className="text-xs text-slate-400 mt-0.5">232 Round 1 + 21 Verified R2</div>
             </div>
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80">
               <div className="text-2xl font-bold text-blue-400">4 Languages</div>

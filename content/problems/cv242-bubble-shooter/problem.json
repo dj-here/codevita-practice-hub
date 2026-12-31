@@ -1,0 +1,69 @@
+{
+  "id": "cv242",
+  "slug": "cv242-bubble-shooter",
+  "title": "Bubble Shooter",
+  "difficulty": "HARD",
+  "topics": [
+    "CodeVita Round 2",
+    "CodeVita Season 13 Round 2",
+    "Matrices & Grids",
+    "Simulation & Bit Manipulation"
+  ],
+  "timeLimitMs": 1000,
+  "memoryLimitKb": 262144,
+  "statement": "On an `R x C` screen (`(0, 0)` at bottom-left, top `M` rows populated with bubbles of colors `'A'`-`'Z'` or `'.'`), a shooter at column `N` (bottom row) launches diagonally upward-left at 45°.\n\nRules:\n- Wall rebounds do not count toward the `K`-bounce quota; only bubble collisions count as bounces.\n- Cardinal hits (up/down/left/right) burst the hit bubble and all 4-connected same-color bubbles; pure diagonal hits burst the target bubble and its horizontally connected same-color row neighbors, reflecting the shooter backward.\n- After each burst, any remaining bubbles lose support unless connected to the top ceiling row via either: (a) vertical attachment directly below an already-supported bubble of any color, or (b) horizontal attachment to a supported bubble of the **same** color.\n- All unsupported bubbles fall as **bonus bubbles**, awarding their color's points.\n\nCompute the total bonus points scored after `K` bubble bounces (or once all bubbles are cleared).",
+  "inputFormat": "Line 1: `R C`\nLine 2: `M`\nNext `M` lines: `C` space-separated tokens (`A`-`Z` or `.`).\nNext line: space-separated color characters.\nNext line: space-separated point values for each color.\nSecond-to-last line: integer `N` (launch column, 0-indexed).\nLast line: integer `K` (bounces allowed).",
+  "outputFormat": "Single integer defining total bonus points scored.",
+  "constraints": "10 <= R, C <= 24\nM < R\n0 < N < C\n1 <= K <= 11",
+  "sampleCases": [
+    {
+      "input": "10 12\n6\nO P O G G G G G B B R R\nO P O R R O O R Y B B P\nO B P B B B B B Y B B Y\nO B P B B G G R Y Y O .\n. R P B G G R Y Y Y O .\n. . B G G G G G G Y . .\nO P G B R Y\n5 6 8 10 7 4\n3\n2",
+      "expectedOutput": "7",
+      "explanation": "After 2 bounces, 1 unsupported Red bubble falls for 7 bonus points."
+    },
+    {
+      "input": "10 12\n6\nO P O G G G G G B B R R\nO P O R R O O R Y B B P\nO B P B B B B B Y B B Y\nO B P B G G G R Y Y O .\n. . P B G R R Y Y Y O .\n. . B G G G G G G Y . .\nO P G B R Y\n9 8 10 15 8 4\n3\n3",
+      "expectedOutput": "16",
+      "explanation": "2 Red bubbles (8 pts each) lose support on bounce 3, scoring 16."
+    },
+    {
+      "input": "10 12\n6\nO P O G G G G G B B R R\nO P O R R O O R Y B B P\nO B P P P P P P Y B B Y\nO B P B B G G P Y Y O .\n. . P B G G R Y Y Y O .\n. . . G G G G G G Y . .\nO P G B R Y\n5 6 8 10 7 4\n3\n1",
+      "expectedOutput": "0",
+      "explanation": "Diagonal hit on bounce 1 bursts no dependent bonus bubbles."
+    }
+  ],
+  "hiddenCases": [
+    {
+      "input": "10 10\n4\nR R R R R R R R R R\nG G B B Y Y P P O O\nG G B B Y Y P P O O\n. . . . . . . . . .\nR G B Y P O\n5 10 15 20 25 30\n5\n1",
+      "expectedOutput": "0"
+    },
+    {
+      "input": "10 10\n4\nR R R R R R R R R R\nG G B B Y Y P P O O\nG G B B Y Y P P O O\n. . . . . . . . . .\nR G B Y P O\n5 10 15 20 25 30\n5\n3",
+      "expectedOutput": "0"
+    },
+    {
+      "input": "10 12\n5\nA A A B B B C C C D D D\nA B B B C C C D D D E E\n. . B . . C . . D . . E\n. . B . . . . . . . . .\n. . . . . . . . . . . .\nA B C D E\n10 20 30 40 50\n4\n2",
+      "expectedOutput": "0"
+    },
+    {
+      "input": "10 12\n5\nA A A B B B C C C D D D\nA B B B C C C D D D E E\n. . B . . C . . D . . E\n. . B . . . . . . . . .\n. . . . . . . . . . . .\nA B C D E\n10 20 30 40 50\n6\n4",
+      "expectedOutput": "150"
+    },
+    {
+      "input": "12 12\n4\nX X X Y Y Y Z Z Z W W W\nX Y Z W X Y Z W X Y Z W\n. Y Z . . Y Z . . Y Z .\n. . . . . . . . . . . .\nX Y Z W\n3 6 9 12\n2\n5",
+      "expectedOutput": "30"
+    },
+    {
+      "input": "12 12\n4\nX X X Y Y Y Z Z Z W W W\nX Y Z W X Y Z W X Y Z W\n. Y Z . . Y Z . . Y Z .\n. . . . . . . . . . . .\nX Y Z W\n3 6 9 12\n8\n5",
+      "expectedOutput": "15"
+    },
+    {
+      "input": "10 12\n6\nO P O G G G G G B B R R\nO P O R R O O R Y B B P\nO B P B B B B B Y B B Y\nO B P B B G G R Y Y O .\n. R P B G G R Y Y Y O .\n. . B G G G G G G Y . .\nO P G B R Y\n5 6 8 10 7 4\n7\n4",
+      "expectedOutput": "7"
+    },
+    {
+      "input": "10 12\n6\nO P O G G G G G B B R R\nO P O R R O O R Y B B P\nO B P B B B B B Y B B Y\nO B P B B G G R Y Y O .\n. R P B G G R Y Y Y O .\n. . B G G G G G G Y . .\nO P G B R Y\n5 6 8 10 7 4\n5\n6",
+      "expectedOutput": "14"
+    }
+  ]
+}
